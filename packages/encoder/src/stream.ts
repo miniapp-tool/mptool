@@ -3,7 +3,7 @@ import { END_OF_STREAM } from "./constant.js";
 /**
  * A stream represents an ordered sequence of tokens.
  *
- * @param tokens Array of tokens that provide the stream.
+ * @param tokens - Array of tokens that provide the stream.
  */
 export class Stream {
   tokens: number[];
@@ -35,7 +35,7 @@ export class Stream {
    * When one or more tokens are prepended to a stream, those tokens must be inserted, in given
    * order, before the first token in the stream.
    *
-   * @param token The token(s) to prepend to the stream.
+   * @param token - The token(s) to prepend to the stream.
    */
   prepend(token: number | number[]): void {
     if (Array.isArray(token))
@@ -48,7 +48,7 @@ export class Stream {
    * When one or more tokens are pushed to a stream, those tokens must be inserted, in given order,
    * after the last token in the stream.
    *
-   * @param token The tokens(s) to push to the stream.
+   * @param token - The tokens(s) to push to the stream.
    */
   push(token: number | number[]): void {
     if (Array.isArray(token))

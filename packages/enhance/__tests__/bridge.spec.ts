@@ -58,6 +58,7 @@ describe("bridge", () => {
       const instance = {
         customMethod(this: unknown, a: number, b: number): void {
           contexts.push(this);
+
           expect([a, b]).toStrictEqual([1, 2]);
         },
       };

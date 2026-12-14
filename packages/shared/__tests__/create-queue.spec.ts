@@ -28,6 +28,7 @@ describe(createQueue, () => {
     ]);
 
     const res = await queue.run();
+
     expect(res).toStrictEqual({ interrupted: false });
     expect(result).toStrictEqual([1, 2, 3]);
   });
@@ -74,6 +75,7 @@ describe(createQueue, () => {
     );
 
     const res = await queue.run();
+
     expect(res).toStrictEqual({ interrupted: false });
     expect(maxConcurrent).toBe(2);
   });
@@ -107,6 +109,7 @@ describe(createQueue, () => {
     await new Promise<void>((resolve) => {
       setTimeout(() => resolve(), 10);
     });
+
     expect(result.length).toBeLessThanOrEqual(2);
   });
 
@@ -132,6 +135,7 @@ describe(createQueue, () => {
     queue.stop("custom message");
 
     const res = await queue.run();
+
     expect(res).toStrictEqual({ interrupted: true, msg: "custom message" });
   });
 

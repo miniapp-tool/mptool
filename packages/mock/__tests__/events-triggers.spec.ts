@@ -81,10 +81,12 @@ describe("event triggers", () => {
           url: "/pages/missing",
           fail: (result) => {
             fail(result);
+
             expect(fail).toHaveBeenCalledWith({
               errMsg: 'navigateTo:fail page "/pages/missing" is not found',
             });
             expect(eventPayload).toMatchObject({ path: "/pages/missing" });
+
             resolve();
           },
         });
@@ -191,9 +193,11 @@ describe("event triggers", () => {
 
       eventWx.onWifiConnected(listener);
       mockWx.network({ networkType: "4g" });
+
       expect(listener).not.toHaveBeenCalled();
 
       mockWx.network({ networkType: "wifi", signalStrength: 80 });
+
       expect(listener).toHaveBeenCalledWith({
         wifi: {
           BSSID: "",

@@ -140,6 +140,7 @@ describe("framework mock", () => {
       expect(page.data.count).toBe(0);
 
       page.setData({ count: 2 });
+
       expect(page.data.count).toBe(2);
     });
 
@@ -210,7 +211,9 @@ describe("framework mock", () => {
           },
           complete: (result) => {
             events.push(result.errMsg);
+
             expect(events).toHaveLength(2);
+
             resolve();
           },
         });

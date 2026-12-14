@@ -150,12 +150,14 @@ describe($Page, () => {
     void getOptions()?.onLoad?.({});
 
     appEmitter.emit(ON_APP_AWAKE, 1000);
+
     expect(onAwake).toHaveBeenCalledWith(1000);
 
     // 触发 onUnload，注销 onAwake 监听器
     void getOptions()?.onUnload?.();
 
     appEmitter.emit(ON_APP_AWAKE, 2000);
+
     expect(onAwake).toHaveBeenCalledTimes(1);
   });
 
@@ -178,6 +180,7 @@ describe($Page, () => {
     void optionsB?.onLoad?.({});
 
     appEmitter.emit(ON_APP_AWAKE, 1000);
+
     expect(onAwakeA).toHaveBeenCalledWith(1000);
     expect(onAwakeB).toHaveBeenCalledWith(1000);
 
@@ -185,6 +188,7 @@ describe($Page, () => {
     void optionsA?.onUnload?.();
 
     appEmitter.emit(ON_APP_AWAKE, 2000);
+
     expect(onAwakeA).toHaveBeenCalledTimes(1);
     expect(onAwakeB).toHaveBeenCalledTimes(2);
   });
@@ -258,6 +262,7 @@ describe($Page, () => {
       defaultPage: "/pages/$name",
       injectPage: (name, options) => {
         expect(name).toBe("index");
+
         injectedOptions = options;
       },
     });

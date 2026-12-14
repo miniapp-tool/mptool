@@ -236,6 +236,7 @@ describe("system platform edge cases", () => {
 
     for (const [platform, system] of cases) {
       mockWx.system({ platform });
+
       expect(wx.getSystemInfoSync()).toMatchObject({ platform, system });
     }
   });
@@ -295,6 +296,7 @@ describe("api helper edge cases", () => {
 
     camera.onCameraFrame(frame);
     emitEvent("cameraFrame", { data: "frame" });
+
     expect(frame).toHaveBeenCalledTimes(1);
 
     await expect(camera.startRecord({})).resolves.toStrictEqual({ errMsg: "startRecord:ok" });
@@ -320,6 +322,7 @@ describe("api helper edge cases", () => {
 
       recorder[method](listener);
       emitEvent(event, { value: 1 });
+
       expect(listener).toHaveBeenCalledTimes(1);
     }
 
@@ -346,6 +349,7 @@ describe("api helper edge cases", () => {
 
     worker.onProcessKilled(killed);
     emitEvent("workerProcessKilled");
+
     expect(killed).toHaveBeenCalledTimes(1);
 
     const canvas = managersApi.createOffscreenCanvas() as Record<string, any>;
@@ -373,6 +377,7 @@ describe("api helper edge cases", () => {
 
         socket[method](listener);
         emitEvent(event, { value: 1 });
+
         expect(listener).toHaveBeenCalledTimes(1);
       }
 
@@ -388,6 +393,7 @@ describe("api helper edge cases", () => {
 
     pluginUpdate.onUpdateFailed(failed);
     emitEvent("pluginUpdateFailed", { errMsg: "boom" });
+
     expect(failed).toHaveBeenCalledTimes(1);
   });
 

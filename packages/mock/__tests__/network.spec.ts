@@ -28,6 +28,7 @@ describe("request mock", () => {
           expect(res.data).toStrictEqual({});
           expect(res.header).toStrictEqual({});
           expect(res.cookies).toStrictEqual([]);
+
           resolve();
         },
       });
@@ -45,6 +46,7 @@ describe("request mock", () => {
         complete: (res: { errMsg: string }): void => {
           expect(successCalled).toBe(true);
           expect(res.errMsg).toBe("request:ok");
+
           resolve();
         },
       });
@@ -60,12 +62,14 @@ describe("request mock", () => {
         },
         complete: (): void => {
           expect(order).toStrictEqual(["headersReceived", "success"]);
+
           resolve();
         },
       });
 
       task.onHeadersReceived(({ header, statusCode, cookies }): void => {
         order.push("headersReceived");
+
         expect(header).toStrictEqual({});
         expect(statusCode).toBe(200);
         expect(cookies).toStrictEqual([]);
@@ -101,6 +105,7 @@ describe("request mock", () => {
         expect(success).not.toHaveBeenCalled();
         expect(fail).toHaveBeenCalledTimes(1);
         expect(fail).toHaveBeenCalledWith({ errMsg: "request:fail abort" });
+
         resolve();
       }, 5);
     }));
@@ -115,6 +120,7 @@ describe("request mock", () => {
 
       setTimeout(() => {
         expect(fail).toHaveBeenCalledTimes(1);
+
         resolve();
       }, 5);
     }));
@@ -130,6 +136,7 @@ describe("request mock", () => {
 
           setTimeout(() => {
             expect(fail).not.toHaveBeenCalled();
+
             resolve();
           }, 5);
         },
@@ -154,6 +161,7 @@ describe("downloadFile mock", () => {
         success: (res) => {
           expect(res.statusCode).toBe(200);
           expect(res.tempFilePath).toBeTypeOf("string");
+
           resolve();
         },
       });
@@ -168,6 +176,7 @@ describe("downloadFile mock", () => {
           expect(res.statusCode).toBe(200);
           expect(res.filePath).toBe("wxfile://saved/file.bin");
           expect(res.tempFilePath).toBeUndefined();
+
           resolve();
         },
       });
@@ -249,6 +258,7 @@ describe("uploadFile mock", () => {
         name: "file",
         success: (res: { statusCode: number }): void => {
           expect(res.statusCode).toBe(200);
+
           resolve();
         },
       });
@@ -291,10 +301,12 @@ describe("socket mock", () => {
 
     wx.onSocketMessage(listener);
     emitEvent("socketMessage", { data: "hi" });
+
     expect(listener).toHaveBeenCalledWith({ data: "hi" });
 
     wx.offSocketMessage(listener);
     emitEvent("socketMessage", { data: "bye" });
+
     expect(listener).toHaveBeenCalledTimes(1);
   });
 

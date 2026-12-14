@@ -34,6 +34,7 @@ describe("a3 manager and remaining general api mock", () => {
 
       camera.onCameraFrame(frame);
       mockWx.emit("cameraFrame", { data: "x" });
+
       expect(frame).toHaveBeenCalledWith({ data: "x" });
     });
 
@@ -43,6 +44,7 @@ describe("a3 manager and remaining general api mock", () => {
 
       recorder.onStart(started);
       mockWx.emit("mediaRecorderStart");
+
       expect(started).toHaveBeenCalledTimes(1);
 
       expect(() => {
@@ -85,6 +87,7 @@ describe("a3 manager and remaining general api mock", () => {
 
       worker.onMessage(listener);
       mockWx.emit("workerMessage", { message: "hi" });
+
       expect(listener).toHaveBeenCalledWith({ message: "hi" });
 
       expect(() => {
@@ -108,6 +111,7 @@ describe("a3 manager and remaining general api mock", () => {
 
       socket.onMessage(listener);
       mockWx.emit("socketMessage", { message: new ArrayBuffer(0) });
+
       expect(listener).toHaveBeenCalledTimes(1);
 
       expect(() => {
@@ -131,11 +135,14 @@ describe("a3 manager and remaining general api mock", () => {
       const cache = wxAny.createCacheManager();
 
       cache.set("key", "value");
+
       expect(cache.get("key")).toBe("value");
       expect(cache.delete("key")).toBe(true);
       expect(cache.get("key")).toBeUndefined();
+
       cache.set("a", 1);
       cache.clear();
+
       expect(cache.get("a")).toBeUndefined();
     });
 

@@ -4,7 +4,7 @@ export interface ExtendsAppOptions {
   /**
    * 小程序在切入后台后被唤醒
    *
-   * @param time 休眠时间 (单位ms)
+   * @param time - 休眠时间 (单位ms)
    */
   onAwake?: (time: number) => void;
 }

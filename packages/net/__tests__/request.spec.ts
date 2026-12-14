@@ -557,6 +557,7 @@ describe("request cancellation", () => {
     const req = request("https://example.com/api");
 
     fail("request:fail timeout");
+
     await expect(req).rejects.toMatchObject({ type: "timeout" });
   });
 
@@ -641,6 +642,7 @@ describe("request cancellation", () => {
       const req = request("https://example.com/api", { retry: { attempts: 3, delay: 1000 } });
 
       fail("request:fail network");
+
       expect(vi.getTimerCount()).toBe(1);
 
       req.abort();
@@ -1147,11 +1149,13 @@ describe("request factory cancellation", () => {
     api.abort("missing");
 
     api.abort("page");
+
     await expect(pageRequest).rejects.toMatchObject({ type: "abort" });
     expect(tasks[0].abort).toHaveBeenCalledTimes(1);
     expect(api.pendingCount()).toBe(1);
 
     api.abortAll();
+
     await expect(otherRequest).rejects.toMatchObject({ type: "abort" });
     expect(tasks[1].abort).toHaveBeenCalledTimes(1);
     expect(api.pendingCount()).toBe(0);

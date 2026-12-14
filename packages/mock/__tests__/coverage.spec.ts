@@ -64,10 +64,10 @@ describe("api coverage guard", () => {
     expect(methodSet.has("request")).toBe(true);
   });
 
-  it("should keep the unsupported allowlist split at A4 102 + deferred 24", () => {
-    expect(A4_UNSUPPORTED_APIS).toHaveLength(102);
+  it("should keep the unsupported allowlist split at A4 104 + deferred 24", () => {
+    expect(A4_UNSUPPORTED_APIS).toHaveLength(104);
     expect(DEFERRED_APIS).toHaveLength(24);
-    expect(UNSUPPORTED_APIS).toHaveLength(126);
+    expect(UNSUPPORTED_APIS).toHaveLength(128);
     expect(new Set(UNSUPPORTED_APIS).size).toBe(UNSUPPORTED_APIS.length);
   });
 

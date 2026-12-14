@@ -5,7 +5,7 @@ import { withScope } from "./permission.js";
 /**
  * 保存联系人到通讯录
  *
- * @param config 联系人信息
+ * @param config - 联系人信息
  * @returns 保存结果
  */
 export const addContact = (

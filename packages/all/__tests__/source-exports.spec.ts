@@ -104,6 +104,7 @@ describe("@mptool/all source entry", () => {
       // Hosts call this once in `app.js`, but re-installing (e.g. after a hot reload of the host
       // bundle) must keep exposing the same namespace object.
       source.installMptoolGlobals();
+
       expect((globalThis as unknown as Record<string, unknown>).mptool).toBe(source.mptoolGlobals);
     } finally {
       Reflect.deleteProperty(globalThis, "mptool");

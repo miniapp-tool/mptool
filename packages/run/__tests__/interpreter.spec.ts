@@ -747,6 +747,7 @@ describe("runtime API", () => {
     const runtime = new Runtime();
 
     runtime.setGlobal("answer", 42);
+
     expect(runtime.getGlobal("answer")).toBe(42);
     expect(runtime.run(parse("answer * 2"))).toBe(84);
   });

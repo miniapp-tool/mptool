@@ -9,8 +9,8 @@ import { inRange, isASCIIByte } from "../utils.js";
 import { decoderError, encoderError } from "./utils.js";
 
 /**
- * @param pointer The |pointer| to search for.
- * @param index The |index| to search within.
+ * @param pointer - The |pointer| to search for.
+ * @param index - The |index| to search within.
  * @returns The code point corresponding to |pointer| in |index|.
  */
 const indexCodePointFor = (pointer: number, index: Uint16Array): number =>
@@ -35,7 +35,7 @@ const reverseIndexes = new WeakMap<Uint16Array, Uint16Array>();
  * 按需构建 `码点 -> pointer` 反向索引：`Uint16Array#indexOf` 是线性扫描，编码每个码点最坏要遍历 23940 项；`Uint16Array` 反向表让每次查找为
  * O(1)，且只占 128 KB（Map 约 1.5 MB），在首次编码非 ASCII 码点时构建。
  *
- * @param index The |index| to build the reverse index for.
+ * @param index - The |index| to build the reverse index for.
  * @returns The reverse index of the given index.
  */
 const getReverseIndex = (index: Uint16Array): Uint16Array => {
@@ -59,8 +59,8 @@ const getReverseIndex = (index: Uint16Array): Uint16Array => {
 };
 
 /**
- * @param codePoint The |code point| to search for.
- * @param index The |index| to search within.
+ * @param codePoint - The |code point| to search for.
+ * @param index - The |index| to search within.
  * @returns The first pointer corresponding to |code point| in |index|, or null if |code point| is
  *   not in |index|.
  */
@@ -75,7 +75,7 @@ const indexPointerFor = (codePoint: number, index: Uint16Array): number | null =
 };
 
 /**
- * @param pointer The |pointer| to search for in the gb18030 index.
+ * @param pointer - The |pointer| to search for in the gb18030 index.
  * @returns The code point corresponding to |pointer| in |index|, or null if |code point| is not in
  *   the gb18030 index.
  */
@@ -108,7 +108,7 @@ const indexGB18030RangesCodePointFor = (pointer: number): number | null => {
 };
 
 /**
- * @param codePoint The |code point| to locate in the gb18030 index.
+ * @param codePoint - The |code point| to locate in the gb18030 index.
  * @returns The first pointer corresponding to |code point| in the
  * gb18030 index.
  */
@@ -149,8 +149,8 @@ class GB18030Decoder implements Decoder {
   }
 
   /**
-   * @param {Stream} stream The stream of bytes being decoded.
-   * @param {number} bite The next byte read from the stream.
+   * @param {Stream} stream - The stream of bytes being decoded.
+   * @param {number} bite - The next byte read from the stream.
    * @returns {(number | !number[]) | null} The next code point(s) decoded, or null if not enough
    *   data exists in the input stream to decode a complete code point.
    */
@@ -314,8 +314,8 @@ class GB18030Encoder implements Encoder {
   }
 
   /**
-   * @param _stream Input stream.
-   * @param codePoint Next code point read from the stream.
+   * @param _stream - Input stream.
+   * @param codePoint - Next code point read from the stream.
    * @returns Byte(s) to emit.
    */
   handler(_stream: Stream, codePoint: number): number | number[] {

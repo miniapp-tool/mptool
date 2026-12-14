@@ -142,12 +142,14 @@ describe("interpreter function wrappers", () => {
     const receiver = { x: 1 };
 
     wrapper.call(receiver);
+
     expect(thisArg).toBe(receiver);
     expect(constructed).toBe(false);
 
     // host `new` on a constructable wrapper
     const Ctor = wrapper as unknown as new (...args: unknown[]) => object;
     const instance = new Ctor();
+
     expect(constructed).toBe(true);
     expect(Object.getPrototypeOf(instance)).toBe(meta.prototype);
   });

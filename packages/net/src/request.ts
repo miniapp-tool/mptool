@@ -791,7 +791,7 @@ const resolveRequestURL = (url: string, domain?: string): string => {
 };
 
 /**
- * @param options Request 配置选项
+ * @param options - Request 配置选项
  * @returns 请求工厂，包含请求方法、Cookie 存储与取消能力
  */
 export const createRequest = ({

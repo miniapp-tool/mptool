@@ -1,6 +1,6 @@
 /**
- * @param fatal If true, decoding errors raise an exception.
- * @param codePoint Override the standard fallback code point.
+ * @param fatal - If true, decoding errors raise an exception.
+ * @param codePoint - Override the standard fallback code point.
  * @returns The code point to insert on a decoding error.
  */
 export const decoderError = (fatal: boolean, codePoint?: number): number => {
@@ -10,7 +10,7 @@ export const decoderError = (fatal: boolean, codePoint?: number): number => {
 };
 
 /**
- * @param codePoint The code point that could not be encoded.
+ * @param codePoint - The code point that could not be encoded.
  * @returns Always throws, no value is actually returned.
  */
 export const encoderError = (codePoint: number): number => {

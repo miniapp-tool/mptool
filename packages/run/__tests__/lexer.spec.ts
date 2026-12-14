@@ -242,7 +242,7 @@ describe("string", () => {
 
   it("should handle quote, null and non-escape characters", () => {
     expect([
-      cookedOf('"\\\""'),
+      cookedOf(String.raw`"\""`),
       cookedOf(String.raw`"\0"`),
       cookedOf(String.raw`"\a"`),
       cookedOf(String.raw`"\q"`),

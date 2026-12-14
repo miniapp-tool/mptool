@@ -79,6 +79,7 @@ describe("a2 base api mock", () => {
       await expect(wx.getRendererUserAgent()).resolves.toContain("MicroMessenger");
 
       mockWx.system({ rendererUserAgent: "custom-agent" });
+
       await expect(wx.getRendererUserAgent()).resolves.toBe("custom-agent");
     });
 
@@ -163,6 +164,7 @@ describe("a2 base api mock", () => {
       await expect(wx.setTopBarText({ text: "top" })).resolves.toMatchObject({
         errMsg: "setTopBarText:ok",
       });
+
       const rewrite = await wx.rewriteRoute({});
 
       expect(rewrite).toMatchObject({ errMsg: "rewriteRoute:ok" });

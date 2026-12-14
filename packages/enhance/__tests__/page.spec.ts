@@ -282,12 +282,14 @@ describe($Page, () => {
     void getOptions()?.onLoad?.({});
 
     appEmitter.emit(ON_APP_AWAKE, 1000);
+
     expect(onAwake).toHaveBeenCalledWith(1000);
 
     // 触发 onUnload，注销 onAwake 监听器
     void getOptions()?.onUnload?.();
 
     appEmitter.emit(ON_APP_AWAKE, 2000);
+
     expect(onAwake).toHaveBeenCalledTimes(1);
   });
 
@@ -310,6 +312,7 @@ describe($Page, () => {
     void optionsB?.onLoad?.({});
 
     appEmitter.emit(ON_APP_AWAKE, 1000);
+
     expect(onAwakeA).toHaveBeenCalledWith(1000);
     expect(onAwakeB).toHaveBeenCalledWith(1000);
 
@@ -317,6 +320,7 @@ describe($Page, () => {
     void optionsA?.onUnload?.();
 
     appEmitter.emit(ON_APP_AWAKE, 2000);
+
     expect(onAwakeA).toHaveBeenCalledTimes(1);
     expect(onAwakeB).toHaveBeenCalledTimes(2);
   });
@@ -419,6 +423,7 @@ describe($Page, () => {
 
         // 框架扩展之前执行：$name 尚未写入，但可以预置任意选项
         expect((options as CapturedPageOptions).$name).toBeUndefined();
+
         (options as Record<string, unknown>).custom = "extended";
       },
       injectPage: (name, options) => {
@@ -426,6 +431,7 @@ describe($Page, () => {
 
         // 框架扩展之后执行：页面方法已挂载，可以覆盖
         expect(options.$getPath).toBeTypeOf("function");
+
         (options as CapturedPageOptions).$getPath = (target: string): string =>
           `/injected/${target}`;
       },

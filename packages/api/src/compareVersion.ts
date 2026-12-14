@@ -3,8 +3,8 @@
  *
  * 版本号必须由非负整数段组成（如 `1.2.0`）；非数字段会抛出 `TypeError`，避免 `NaN` 比较静默判等。
  *
- * @param versionA 版本号A
- * @param versionB 版本号B
+ * @param versionA - 版本号A
+ * @param versionB - 版本号B
  * @returns 1: versionA > versionB, 0: versionA = versionB, -1: versionA < versionB
  * @throws {TypeError} 版本号包含非数字段
  */

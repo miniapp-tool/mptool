@@ -176,11 +176,13 @@ describe("file system edge cases", () => {
       const created = fs.openSync({ filePath: "created.txt", flag: "w" });
 
       fs.closeSync({ fd: created });
+
       expect(fs.readFileSync("created.txt", "utf-8")).toBe("");
 
       const truncated = fs.openSync({ filePath: "existing.txt", flag: "w" });
 
       fs.closeSync({ fd: truncated });
+
       expect(fs.readFileSync("existing.txt", "utf-8")).toBe("");
     });
 
@@ -241,21 +243,26 @@ describe("file system edge cases", () => {
     it("should support both truncateSync signatures", () => {
       fs.writeFileSync("truncate.txt", "hello");
       fs.truncateSync("truncate.txt", 2);
+
       expect(fs.readFileSync("truncate.txt", "utf-8")).toBe("he");
 
       fs.writeFileSync("truncate.txt", "hello");
       fs.truncateSync("truncate.txt");
+
       expect(fs.readFileSync("truncate.txt", "utf-8")).toBe("");
 
       fs.writeFileSync("truncate.txt", "hello");
       fs.truncateSync({ filePath: "truncate.txt" });
+
       expect(fs.readFileSync("truncate.txt", "utf-8")).toBe("");
 
       fs.writeFileSync("truncate.txt", "hello");
       fs.truncateSync({ filePath: "truncate.txt", length: 5 });
+
       expect(fs.readFileSync("truncate.txt", "utf-8")).toBe("hello");
 
       fs.truncateSync({ filePath: "truncate.txt", length: 3 });
+
       expect(fs.readFileSync("truncate.txt", "utf-8")).toBe("hel");
     });
 
@@ -288,10 +295,13 @@ describe("file system edge cases", () => {
       const fd = fs.openSync({ filePath: "fd.txt", flag: "r+" });
 
       fs.writeSync({ data: "Z", fd });
+
       expect(fs.readFileSync("fd.txt", "utf-8")).toBe("Zbc");
 
       fs.ftruncateSync({ fd } as never);
+
       expect(fs.readFileSync("fd.txt", "utf-8")).toBe("");
+
       fs.closeSync({ fd });
     });
   });
@@ -421,18 +431,22 @@ describe("file system edge cases", () => {
     it("should append / copy / save / truncate files restored without bytes", () => {
       fs.restore(snapshot());
       fs.appendFileSync("empty.txt", "a");
+
       expect(fs.readFileSync("empty.txt", "utf-8")).toBe("a");
 
       fs.restore(snapshot());
       fs.copyFileSync("empty.txt", "copy.txt");
+
       expect(fs.readFileSync("copy.txt", "utf-8")).toBe("");
 
       fs.restore(snapshot());
       const saved = fs.saveFileSync("empty.txt");
+
       expect(fs.readFileSync(saved, "utf-8")).toBe("");
 
       fs.restore(snapshot());
       fs.truncateSync({ filePath: "empty.txt", length: 2 });
+
       expect((fs.readFileSync("empty.txt") as ArrayBuffer).byteLength).toBe(2);
     });
 
@@ -444,6 +458,7 @@ describe("file system edge cases", () => {
       expect(fs.readSync({ arrayBuffer: new ArrayBuffer(1), fd: reader })).toMatchObject({
         bytesRead: 0,
       });
+
       fs.ftruncateSync({ fd: reader, length: 0 });
       fs.closeSync({ fd: reader });
 
@@ -452,7 +467,9 @@ describe("file system edge cases", () => {
       const writer = fs.openSync({ filePath: "empty.txt", flag: "r+" });
 
       expect(fs.writeSync({ data: "x", fd: writer })).toStrictEqual({ bytesWritten: 1 });
+
       fs.closeSync({ fd: writer });
+
       expect(fs.readFileSync("empty.txt", "utf-8")).toBe("x");
     });
 

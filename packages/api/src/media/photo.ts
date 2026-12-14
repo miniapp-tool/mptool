@@ -6,7 +6,7 @@ import { withScope } from "../permission.js";
 /**
  * 保存图片到相册
  *
- * @param imgPath 图片地址
+ * @param imgPath - 图片地址
  * @returns 保存回调
  */
 export const savePhoto = (imgPath: string): Promise<void> =>

@@ -67,6 +67,7 @@ describe("async functions", () => {
     const result = run("async function f() { return 1; } f()");
 
     expect(result).toBeInstanceOf(Promise);
+
     await expectRejectBoth("async function f() { throw new Error('boom'); } f()");
   });
 
@@ -161,8 +162,11 @@ describe("async functions", () => {
     const sandbox = createSandbox();
 
     sandbox.run("async function f() { return 1; }");
+
     await expect(sandbox.run("f()")).resolves.toBe(1);
+
     sandbox.run("let counter = 0; async function inc() { counter += 1; return counter; }");
+
     await expect(sandbox.run("inc()")).resolves.toBe(1);
     await expect(sandbox.run("inc()")).resolves.toBe(2);
   });

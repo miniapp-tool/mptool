@@ -51,6 +51,8 @@ export const A4_UNSUPPORTED_APIS: readonly string[] = [
   "makeBluetoothPair",
   "notifyBLECharacteristicValueChange",
   "notifyGroupMembers",
+  "offFoldStateChange",
+  "onFoldStateChange",
   "openBluetoothAdapter",
   "openCard",
   "openChannelsActivity",

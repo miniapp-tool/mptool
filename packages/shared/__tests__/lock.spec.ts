@@ -12,6 +12,7 @@ describe(lock, () => {
         count += 1;
         setTimeout(() => {
           expect(count).toBe(1);
+
           release();
           resolve();
         }, 10);

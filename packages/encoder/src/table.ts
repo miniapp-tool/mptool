@@ -58,7 +58,7 @@ export const labelToEncoding: Record<string, Encoding> = ((): Record<string, Enc
 })();
 
 /**
- * @param label The encoding label.
+ * @param label - The encoding label.
  * @returns The encoding object or null if not found.
  */
 export const getEncoding = (label: string): Encoding | null =>

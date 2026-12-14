@@ -49,8 +49,10 @@ describe(URLSearchParams, () => {
       const a = new URLSearchParams();
 
       expect(a.toString()).toBe("");
+
       // @ts-expect-error: non-standard value
       a.append("a", 1);
+
       expect(a.toString()).toBe("a=1");
     });
 
@@ -124,6 +126,7 @@ describe(URLSearchParams, () => {
 
       // @ts-expect-error: non-standard value
       a.append("id", 1);
+
       expect(a.toString()).toBe("a=1&b=2&c=3&id=1");
     });
 
@@ -134,6 +137,7 @@ describe(URLSearchParams, () => {
       a.append("id", 1);
       // @ts-expect-error: non-standard value
       a.append("id", 2);
+
       expect(a.toString()).toBe("a=1&b=2&c=3&id=1&id=2");
     });
   });
@@ -155,6 +159,7 @@ describe(URLSearchParams, () => {
       const a = getSimpleObj();
 
       a.append("id", "xx");
+
       expect(a.get("id")).toBe("xx");
     });
 
@@ -163,6 +168,7 @@ describe(URLSearchParams, () => {
 
       a.append("id", "xx");
       a.append("id", "yy");
+
       expect(a.get("id")).toBe("xx");
     });
 
@@ -197,6 +203,7 @@ describe(URLSearchParams, () => {
       const a = getSimpleObj();
 
       a.delete("a");
+
       expect(a.toString()).toBe("b=2&c=3");
     });
 
@@ -204,6 +211,7 @@ describe(URLSearchParams, () => {
       const a = getKeyRepeatObj();
 
       a.delete("id");
+
       expect(a.toString()).toBe("test=true");
     });
 
@@ -211,6 +219,7 @@ describe(URLSearchParams, () => {
       const a = getSimpleObj();
 
       a.delete("notExists");
+
       expect(a.toString()).toBe("a=1&b=2&c=3");
     });
 
@@ -218,6 +227,7 @@ describe(URLSearchParams, () => {
       const a = new URLSearchParams("a=1&a=2&b=3");
 
       a.delete("a", "2");
+
       expect(a.toString()).toBe("a=1&b=3");
     });
   });
@@ -248,6 +258,7 @@ describe(URLSearchParams, () => {
       const a = getSimpleObj();
 
       a.set("a", "xx");
+
       expect(a.toString()).toBe("a=xx&b=2&c=3");
     });
 
@@ -255,6 +266,7 @@ describe(URLSearchParams, () => {
       const a = getSimpleObj();
 
       a.set("id", "xx");
+
       expect(a.toString()).toBe("a=1&b=2&c=3&id=xx");
     });
 
@@ -262,6 +274,7 @@ describe(URLSearchParams, () => {
       const a = new URLSearchParams("a=1&b=2&a=3");
 
       a.set("a", "x");
+
       expect(a.toString()).toBe("a=x&b=2");
     });
   });
@@ -289,6 +302,7 @@ describe(URLSearchParams, () => {
       // oxlint-disable-next-line unicorn/no-array-method-this-argument -- the polyfill binds thisArg itself
       a.forEach(function collect(this: typeof context, value, name, iterable) {
         expect(iterable).toBe(a);
+
         this.seen.push(`${name}=${value}`);
       }, context);
 
@@ -366,6 +380,7 @@ describe(URLSearchParams, () => {
       const obj = new URLSearchParams("q=flag&key=hello&s=world");
 
       obj.sort();
+
       expect(obj.toString()).toBe("key=hello&q=flag&s=world");
     });
 
@@ -373,6 +388,7 @@ describe(URLSearchParams, () => {
       const obj = new URLSearchParams("a=1&A=2&z=3&_=4");
 
       obj.sort();
+
       expect(obj.toString()).toBe("A=2&_=4&a=1&z=3");
     });
 
@@ -380,6 +396,7 @@ describe(URLSearchParams, () => {
       const obj = new URLSearchParams("query[]=abc&type=search&query[]=123");
 
       obj.sort();
+
       expect(obj.toString()).toBe("query%5B%5D=abc&query%5B%5D=123&type=search");
     });
   });
@@ -389,6 +406,7 @@ describe(URLSearchParams, () => {
       const a = new URLSearchParams("c=4&a=2&b=3&a=1");
 
       expect(a.size).toBe(4);
+
       const b = new URLSearchParams("c=4&a=2&b=3");
 
       expect(b.size).toBe(3);

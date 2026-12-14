@@ -42,6 +42,7 @@ describe("regular expression literals", () => {
     runBoth("(function () {}) / 2");
     runBoth("(() => {}) / 2");
     runBoth("const a = [4]; a[0] / 2");
+
     // an object literal ends an expression, so ASI cannot turn the next `/` into a regex
     // 对象字面量结束了表达式，因此 ASI 不能把下一行的 `/` 当作正则
     expect(() => parse("x = {}\n/a/.test('a')")).toThrow(ParseError);

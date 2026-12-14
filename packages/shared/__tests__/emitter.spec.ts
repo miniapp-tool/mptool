@@ -45,6 +45,7 @@ describe(Emitter, () => {
 
   it("should accept an optional event handler map", () => {
     expect(() => Emitter(new Map())).not.toThrow();
+
     const map: EventHandlerMap<{ foo: undefined }> = new Map();
     const a = vi.fn<() => void>();
     const b = vi.fn<() => void>();
@@ -53,6 +54,7 @@ describe(Emitter, () => {
     const emitter = Emitter<{ foo: undefined }>(map);
 
     emitter.emit("foo");
+
     expect(a).toHaveBeenCalledTimes(1);
     expect(b).toHaveBeenCalledTimes(1);
   });
@@ -67,6 +69,7 @@ describe(Emitter, () => {
   describe("on()", () => {
     it("should be a function", () => {
       expect(inst).toHaveProperty("on");
+
       expectTypeOf(inst.on).toBeFunction();
     });
 
@@ -114,6 +117,7 @@ describe(Emitter, () => {
       const foo = vi.fn<() => void>();
 
       inst.on(eventType, foo);
+
       expect(events.get(eventType)).toStrictEqual([foo]);
     });
 
@@ -124,6 +128,7 @@ describe(Emitter, () => {
 
       inst.on("foo", foo);
       inst.on("foo", foo);
+
       expect(events.get("foo")).toStrictEqual([foo, foo]);
     });
   });
@@ -131,6 +136,7 @@ describe(Emitter, () => {
   describe("off()", () => {
     it("should be a function", () => {
       expect(inst).toHaveProperty("off");
+
       expectTypeOf(inst.off).toBeFunction();
     });
 
@@ -167,8 +173,11 @@ describe(Emitter, () => {
       inst.on("foo", foo);
       inst.on("foo", foo);
       inst.off("foo", foo);
+
       expect(events.get("foo")).toStrictEqual([foo]);
+
       inst.off("foo", foo);
+
       expect(events.get("foo")).toStrictEqual([]);
     });
 
@@ -177,9 +186,12 @@ describe(Emitter, () => {
       inst.on("foo", vi.fn());
       inst.on("bar", vi.fn());
       inst.off("foo");
+
       expect(events.get("foo")).toStrictEqual([]);
       expect(events.get("bar")).toHaveLength(1);
+
       inst.off("bar");
+
       expect(events.get("bar")).toStrictEqual([]);
     });
   });
@@ -187,6 +199,7 @@ describe(Emitter, () => {
   describe("emit()", () => {
     it("should be a function", () => {
       expect(inst).toHaveProperty("emit");
+
       expectTypeOf(inst.emit).toBeFunction();
     });
 
@@ -225,10 +238,12 @@ describe(Emitter, () => {
       events.set("*", [star]);
 
       inst.emit("foo", ea);
+
       expect(star).toHaveBeenCalledTimes(1);
       expect(star).toHaveBeenCalledWith("foo", ea);
 
       inst.emit("bar", eb);
+
       expect(star).toHaveBeenCalledTimes(2);
       expect(star).toHaveBeenLastCalledWith("bar", eb);
     });

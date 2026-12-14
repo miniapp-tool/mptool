@@ -39,8 +39,8 @@ export const storage: Map<string, unknown> = new Map<string, unknown>();
 /**
  * 存放数据
  *
- * @param key 键
- * @param value 值
+ * @param key - 键
+ * @param value - 值
  */
 export const put = <T = unknown>(key: string, value: T): void => {
   storage.set(key, value);
@@ -49,7 +49,7 @@ export const put = <T = unknown>(key: string, value: T): void => {
 /**
  * 取数据
  *
- * @param key 键
+ * @param key - 键
  * @returns 值
  */
 export const take = <T = unknown>(key: string): T | undefined => {
@@ -70,7 +70,7 @@ export const take = <T = unknown>(key: string): T | undefined => {
  *
  * 判断存储值是否符合 {@link StorageData} 结构；损坏的值（如字符串、数字、缺少 `expired` 的对象）应视为失效。
  *
- * @param value 已存储的值
+ * @param value - 已存储的值
  * @returns 是否符合存储结构
  */
 const isValidStorageData = (value: unknown): value is StorageData<unknown> =>
@@ -86,7 +86,7 @@ const isValidStorageData = (value: unknown): value is StorageData<unknown> =>
  *
  * 判断已存储的值是否已过期。`'once'` 值仅在写入它的本次启动内有效；损坏的值一律视为已过期。
  *
- * @param value 已存储的值
+ * @param value - 已存储的值
  * @returns 是否已过期
  */
 const isExpired = (value: unknown): boolean => {
@@ -109,7 +109,7 @@ const isExpired = (value: unknown): boolean => {
 /**
  * Extract the message of a wx storage error.
  *
- * @param err Error thrown by wx
+ * @param err - Error thrown by wx
  * @returns The error message
  */
 const getErrorMessage = (err: unknown): string => {
@@ -129,7 +129,7 @@ const getErrorMessage = (err: unknown): string => {
  * `wx.getStorage` fails with `getStorage:fail data not found` for a missing key, which is a normal
  * cache-miss branch; other failures (invalid key, storage corruption) must stay observable.
  *
- * @param err Error thrown by wx
+ * @param err - Error thrown by wx
  * @returns Whether the key is missing
  */
 const isMissingStorageError = (err: unknown): boolean =>
@@ -138,9 +138,9 @@ const isMissingStorageError = (err: unknown): boolean =>
 /**
  * Convert a wx storage error into an `MpError`
  *
- * @param key Storage key, without the cache prefix
- * @param err Error thrown by wx
- * @param action Operation that failed, used in the message
+ * @param key - Storage key, without the cache prefix
+ * @param err - Error thrown by wx
+ * @param action - Operation that failed, used in the message
  * @returns Normalized error
  */
 const createStorageError = (key: string, err: unknown, action = "Write"): MpError => {
@@ -155,8 +155,8 @@ const createStorageError = (key: string, err: unknown, action = "Write"): MpErro
 /**
  * 处理并返回值
  *
- * @param key 键
- * @param value 值
+ * @param key - 键
+ * @param value - 值
  * @returns 返回值
  */
 const getData = <T = unknown>(
@@ -213,9 +213,9 @@ const prepareData = <Value = unknown>(
 /**
  * 设置数据
  *
- * @param key Key
- * @param value Value
- * @param expire 过期时间
+ * @param key - Key
+ * @param value - Value
+ * @param expire - 过期时间
  *
  *   - 0: 永久有效
  *   - 数字：过期时间，毫秒
@@ -244,15 +244,15 @@ export const set = <Value = unknown>(
 /**
  * 设置数据
  *
- * @param key Key
- * @param value Value
- * @param expire 过期时间
+ * @param key - Key
+ * @param value - Value
+ * @param expire - 过期时间
  *
  *   - 0: 永久有效
  *   - 数字：过期时间，毫秒
  *   - `'keep'`: 表示保持上一次缓存时间。该模式会先读取再写入，不是原子操作，不要与其它写入并发
  *   - `'once'`: 仅本次启动有效（按启动会话判断）
- * @param [asyncCB] 异步回调方法，不填为同步
+ * @param [asyncCB] - 异步回调方法，不填为同步
  * @returns 异步回调结果
  * @throws {MpError} 返回的 Promise 在写入失败时以 `MpError` reject，`message` 中包含微信返回的 `errMsg`
  */
@@ -290,7 +290,7 @@ export const setAsync = async <Value = unknown>(
 /**
  * 获取
  *
- * @param key Key
+ * @param key - Key
  * @returns 设置值
  */
 export const get = <T = unknown>(key: string): T | undefined =>
@@ -299,7 +299,7 @@ export const get = <T = unknown>(key: string): T | undefined =>
 /**
  * 异步获取
  *
- * @param key Key
+ * @param key - Key
  * @returns 设置值
  */
 export const getAsync = async <T = unknown>(key: string): Promise<T | undefined> => {
@@ -326,7 +326,7 @@ export const getAsync = async <T = unknown>(key: string): Promise<T | undefined>
 /**
  * 移除
  *
- * @param key Key
+ * @param key - Key
  */
 export const remove = (key: string): void => {
   wx.removeStorageSync(`${CACHE_PREFIX}${key}`);
@@ -337,8 +337,8 @@ export const remove = (key: string): void => {
 /**
  * 异步移除存储
  *
- * @param key Key
- * @param option 回调函数
+ * @param key - Key
+ * @param option - 回调函数
  * @returns 异步回调结果
  * @throws {MpError} 返回的 Promise 在移除失败时以 `MpError` reject，`message` 中包含微信返回的 `errMsg`
  */
@@ -364,7 +364,7 @@ export const removeAsync = async (
 /**
  * 清除失效数据
  *
- * @param key Key
+ * @param key - Key
  */
 export const check = (): void => {
   wx.getStorageInfoSync().keys.forEach((key) => {
@@ -383,7 +383,7 @@ export const check = (): void => {
 /**
  * 异步清除失效数据
  *
- * @param key Key
+ * @param key - Key
  * @returns 异步回调结果
  */
 export const checkAsync = async (): Promise<void> => {

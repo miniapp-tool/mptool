@@ -32,9 +32,11 @@ describe("mockWx isolation", () => {
     const scope = mockWx.scope();
 
     mockWx.failNext("getNetworkType", { type: "network" });
+
     expect((await callApi("getNetworkType")).ok).toBe(false);
 
     scope.restore();
+
     expect((await callApi("getNetworkType")).ok).toBe(true);
   });
 
@@ -78,6 +80,7 @@ describe("mockWx isolation", () => {
     );
 
     emitEvent("themeChange", { theme: "dark" });
+
     expect(listener).toHaveBeenCalledTimes(2);
   });
 
@@ -101,6 +104,7 @@ describe("mockWx isolation", () => {
     const scope = mockWx.scope();
 
     await switchTab("/pages/mine");
+
     expect(frameworkApi.tabPages.has("/pages/mine")).toBe(true);
 
     scope.restore();
@@ -115,6 +119,7 @@ describe("mockWx isolation", () => {
     const scope = mockWx.scope();
 
     expect((await callApi("getNetworkType")).ok).toBe(false);
+
     scope.restore();
 
     // The counter is restored, so the rule matches two more calls.
@@ -130,9 +135,11 @@ describe("mockWx isolation", () => {
 
     void wx.getNetworkType({});
     void wx.getNetworkType({});
+
     expect(mockWx.calls("getNetworkType")).toHaveLength(3);
 
     scope.restore();
+
     expect(mockWx.calls("getNetworkType")).toHaveLength(1);
   });
 
@@ -149,10 +156,12 @@ describe("mockWx isolation", () => {
     expect((await callApi("getStorageInfo")).ok).toBe(false);
 
     inner.restore();
+
     expect((await callApi("getNetworkType")).ok).toBe(false);
     expect((await callApi("getStorageInfo")).ok).toBe(true);
 
     outer.restore();
+
     expect((await callApi("getNetworkType")).ok).toBe(true);
     expect((await callApi("getStorageInfo")).ok).toBe(true);
   });
@@ -160,6 +169,7 @@ describe("mockWx isolation", () => {
   it("run() should restore on success", async () => {
     const result = await mockWx.run(async () => {
       mockWx.failNext("getNetworkType", { type: "network" });
+
       expect((await callApi("getNetworkType")).ok).toBe(false);
 
       return 42;
@@ -233,6 +243,7 @@ describe("mockWx isolation", () => {
     );
 
     emitEvent("themeChange", { theme: "dark" });
+
     expect(listener).not.toHaveBeenCalled();
   });
 
@@ -244,6 +255,7 @@ describe("mockWx isolation", () => {
     wx.getNetworkType = manual;
 
     wx.getNetworkType({});
+
     expect(manual).toHaveBeenCalledTimes(1);
 
     wx.getNetworkType = original;
@@ -260,6 +272,7 @@ describe("mockWx isolation", () => {
 
     wx.getNetworkType = manual;
     wx.getNetworkType({});
+
     expect(manual).toHaveBeenCalledTimes(1);
 
     scope.restore();
@@ -284,6 +297,7 @@ describe("mockWx isolation", () => {
     wx.getStorageSync("key");
 
     expect(spy).toHaveBeenCalledWith("key");
+
     spy.mockRestore();
   });
 });

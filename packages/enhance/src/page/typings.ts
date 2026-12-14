@@ -33,14 +33,14 @@ export interface ExtendedPageLifeCycles {
   /**
    * 在 `App.onLaunch` 触发时调用
    *
-   * @param App.onLaunch 参数
+   * @param App.onLaunch - 参数
    */
   onAppLaunch: (options: WechatMiniprogram.App.LaunchShowOption) => void | Promise<void>;
 
   /**
    * 小程序在切入后台后被唤醒
    *
-   * @param time 休眠时间 (单位 ms)
+   * @param time - 休眠时间 (单位 ms)
    */
   onAwake: (time: number) => void | Promise<void>;
 
@@ -49,7 +49,7 @@ export interface ExtendedPageLifeCycles {
    *
    * 可在其他页面中使用 `this.$preload(pageNameWithArgs|pageUrl)` 触发特定页面的预加载周期
    *
-   * @param options Url 参数对象
+   * @param options - Url 参数对象
    */
   onPreload: (options: PageQuery) => void | Promise<void>;
 
@@ -103,7 +103,7 @@ export interface ExtendedPageMethods<
   /**
    * 获得页面路径
    *
-   * @param name 页面简称
+   * @param name - 页面简称
    */
   $getPath: (name: string) => string;
 
@@ -115,7 +115,7 @@ export interface ExtendedPageMethods<
    *
    * 该方法是**同步**的：只负责派发 `onPreload` 事件，不返回 Promise。
    *
-   * @param pageName 页面名称或页面的路径，可以带上 `queryString`
+   * @param pageName - 页面名称或页面的路径，可以带上 `queryString`
    *
    *   示例：
    *

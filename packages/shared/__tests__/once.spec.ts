@@ -12,6 +12,7 @@ describe(once, () => {
         setTimeout(() => {
           expect(count).toBe(1);
           expect(num).toBe(1);
+
           resolve();
         }, 20);
       });
@@ -54,6 +55,7 @@ describe(once, () => {
           expect(x).toBe(1);
           expect(y).toBe(2);
           expect(count).toBe(3);
+
           resolve();
         }, 20);
       });

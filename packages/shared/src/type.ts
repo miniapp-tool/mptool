@@ -1,7 +1,7 @@
 /**
  * 获取变量类型
  *
- * @param obj 需要辨别的变量
+ * @param obj - 需要辨别的变量
  * @returns 对象的类型
  */
 export const type = (obj: unknown): string => {

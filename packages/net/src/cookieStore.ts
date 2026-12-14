@@ -172,8 +172,8 @@ export class CookieStore {
   /**
    * 获取 Cookie 对象
    *
-   * @param name Cookie 名称
-   * @param options Cookie 选项
+   * @param name - Cookie 名称
+   * @param options - Cookie 选项
    * @returns Cookie 对象
    */
   get(name: string, options: CookieOptions): Cookie | null {
@@ -183,8 +183,8 @@ export class CookieStore {
   /**
    * 获取 Cookie 值
    *
-   * @param name Cookie 名称
-   * @param options Cookie 选项
+   * @param name - Cookie 名称
+   * @param options - Cookie 选项
    * @returns Cookie 值
    */
   getValue(name: string, options: CookieOptions): string | undefined {
@@ -194,8 +194,8 @@ export class CookieStore {
   /**
    * 是否有特定的 Cookie
    *
-   * @param name Cookie 名称
-   * @param options Cookie 选项
+   * @param name - Cookie 名称
+   * @param options - Cookie 选项
    * @returns 是否存在
    */
   has(name: string, options: CookieOptions): boolean {
@@ -206,7 +206,7 @@ export class CookieStore {
   /**
    * 设置 cookie
    *
-   * @param cookieOptions Cookie 选项
+   * @param cookieOptions - Cookie 选项
    * @returns 设置的 cookie 对象
    */
   set(cookieOptions: SetCookieOptions): Cookie {
@@ -223,9 +223,9 @@ export class CookieStore {
   /**
    * 删除 cookie
    *
-   * @param name Cookie 名称
-   * @param domain 域名
-   * @param path Cookie 路径，不填则删除该名称下所有路径的 Cookie
+   * @param name - Cookie 名称
+   * @param domain - 域名
+   * @param path - Cookie 路径，不填则删除该名称下所有路径的 Cookie
    */
   delete(name: string, domain = "", path = ""): void {
     this.#ensureInitialized();
@@ -290,7 +290,7 @@ export class CookieStore {
   /**
    * 获取 cookies 对象数组
    *
-   * @param options Cookie 选项
+   * @param options - Cookie 选项
    * @returns Cookie 对象数组
    */
   getCookies(options: CookieOptions): Cookie[] {
@@ -356,7 +356,7 @@ export class CookieStore {
   /**
    * 获取 cookies key/value 对象
    *
-   * @param options Cookie 选项
+   * @param options - Cookie 选项
    * @returns 键值 Map
    */
   getCookiesMap(options: CookieOptions): Record<string, string> {
@@ -372,7 +372,7 @@ export class CookieStore {
   /**
    * 应用 Cookies
    *
-   * @param cookies 待设置的 Cookie 数组
+   * @param cookies - 待设置的 Cookie 数组
    */
   apply(cookies: Cookie[]): void {
     this.#ensureInitialized();
@@ -391,8 +391,8 @@ export class CookieStore {
   /**
    * 清除 cookies
    *
-   * @param domain 指定域名
-   * @param exact 是否仅清除指定域名的 cookies，默认为 false，即同时清除指定域名和其子域名的 cookies
+   * @param domain - 指定域名
+   * @param exact - 是否仅清除指定域名的 cookies，默认为 false，即同时清除指定域名和其子域名的 cookies
    */
   clear(domain = "", exact = false): void {
     this.#ensureInitialized();
@@ -421,8 +421,8 @@ export class CookieStore {
   /**
    * 应用 header cookies
    *
-   * @param header 小程序 response header
-   * @param domainOrURL Url 或域名
+   * @param header - 小程序 response header
+   * @param domainOrURL - Url 或域名
    */
   applyHeader(header: unknown, domainOrURL: string): void {
     const domain = getRequiredDomain(domainOrURL);
@@ -445,8 +445,8 @@ export class CookieStore {
   /**
    * 应用响应 cookies
    *
-   * @param response 小程序 response
-   * @param domainOrURL Url 或域名
+   * @param response - 小程序 response
+   * @param domainOrURL - Url 或域名
    */
   applyResponse(response: unknown, domainOrURL: string): void {
     const responseRecord = response as {
@@ -460,7 +460,7 @@ export class CookieStore {
   /**
    * 获取 request cookie header
    *
-   * @param options Cookie 选项
+   * @param options - Cookie 选项
    * @returns Request cookie header
    */
   getHeader(options: CookieOptions): string {
@@ -478,7 +478,7 @@ export class CookieStore {
    *
    * 按 `(name, domain, path)` 三元组存储 Cookie，同名不同 path 的 Cookie 不再互相覆盖。
    *
-   * @param cookie Cookie 对象
+   * @param cookie - Cookie 对象
    */
   #storeCookie(cookie: Cookie): void {
     // RFC 6265 §6.1: drop the new value when a single cookie is too large

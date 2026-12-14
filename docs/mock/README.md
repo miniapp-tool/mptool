@@ -796,7 +796,7 @@ cache.get("key"); // "value"
 - 视频号 / 直播 / 广告、公众号 / 表情 / 贴纸、聊天工具；
 - 支付 / 卡券 / 门店 / 离线支付、Employee / 设备 VoIP、SOTER / 人脸 / VK / XR 等。
 
-完整名单见 `packages/mock/src/unsupported.ts` 的 `A4_UNSUPPORTED_APIS`（102 个）与 `DEFERRED_APIS`（24 个，渠道 / 聊天工具 / 日历等长尾）；两者合并为 `UNSUPPORTED_APIS`（126 个）。另有 `MOCK_ONLY_APIS`（15 个）列出 mock 暴露但 typings 没有（或已移除）的 API，例如 `getFileInfo`、`saveFile`、`getSavedFileList`、`showKeyboard`、`offSocket*`。
+完整名单见 `packages/mock/src/unsupported.ts` 的 `A4_UNSUPPORTED_APIS`（104 个）与 `DEFERRED_APIS`（24 个，渠道 / 聊天工具 / 日历等长尾）；两者合并为 `UNSUPPORTED_APIS`（128 个）。另有 `MOCK_ONLY_APIS`（15 个）列出 mock 暴露但 typings 没有（或已移除）的 API，例如 `getFileInfo`、`saveFile`、`getSavedFileList`、`showKeyboard`、`offSocket*`。
 
 ### 覆盖守护
 

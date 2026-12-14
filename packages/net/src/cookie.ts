@@ -20,7 +20,7 @@ export const isValidCookieValue = (value: string): boolean => !INVALID_COOKIE_CH
 /**
  * Convert a date, treating an invalid date as a session cookie
  *
- * @param date The date to convert
+ * @param date - The date to convert
  * @returns The valid date, or "session" if the date is invalid
  */
 const toDate = (date: Date): Date | "session" => (Number.isNaN(date.getTime()) ? "session" : date);
@@ -96,7 +96,7 @@ export class Cookie {
   }
 
   /**
-   * @param domain 域名
+   * @param domain - 域名
    * @returns 是否匹配
    */
   isDomainMatched(domain: string): boolean {
@@ -111,7 +111,7 @@ export class Cookie {
   }
 
   /**
-   * @param path 路径
+   * @param path - 路径
    * @returns 是否匹配
    */
   isPathMatched(path: string): boolean {

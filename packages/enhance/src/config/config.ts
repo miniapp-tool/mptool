@@ -11,7 +11,7 @@ export interface Config extends Omit<AppConfigOptions, "defaultPage" | "pages"> 
   /**
    * 获得页面路径
    *
-   * @param pageName 页面简称
+   * @param pageName - 页面简称
    * @returns 页面路径
    */
   getPath: (pageName: string) => string;

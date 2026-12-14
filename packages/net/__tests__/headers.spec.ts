@@ -118,6 +118,7 @@ describe(Headers, () => {
       headers.set("X-B", "1");
       headers.set("X-A", "2");
       headers.set("X-C", "3");
+
       expect([...headers.keys()]).toStrictEqual(["x-a", "x-b", "x-c"]);
     });
 
@@ -126,6 +127,7 @@ describe(Headers, () => {
 
       headers.append("Set-Cookie", "a=1");
       headers.append("Set-Cookie", "b=2");
+
       expect([...headers.keys()]).toStrictEqual(["set-cookie", "set-cookie"]);
     });
   });
@@ -159,6 +161,7 @@ describe(Headers, () => {
       headers.set("X-B", "1");
       headers.set("X-A", "2");
       headers.set("X-C", "3");
+
       expect([...headers.values()]).toStrictEqual(["2", "1", "3"]);
     });
 
@@ -167,6 +170,7 @@ describe(Headers, () => {
 
       headers.append("Set-Cookie", "a=1");
       headers.append("Set-Cookie", "b=2");
+
       expect([...headers.values()]).toStrictEqual(["a=1", "b=2"]);
     });
   });
@@ -204,6 +208,7 @@ describe(Headers, () => {
       headers.set("X-B", "1");
       headers.set("X-A", "2");
       headers.set("X-C", "3");
+
       expect([...headers.entries()]).toStrictEqual([
         ["x-a", "2"],
         ["x-b", "1"],
@@ -216,6 +221,7 @@ describe(Headers, () => {
 
       headers.append("Set-Cookie", "a=1");
       headers.append("Set-Cookie", "b=2");
+
       expect([...headers.entries()]).toStrictEqual([
         ["set-cookie", "a=1"],
         ["set-cookie", "b=2"],
@@ -316,6 +322,7 @@ describe(Headers, () => {
       const headers = new Headers();
 
       headers.set("foo", "  value  ");
+
       expect(headers.get("foo")).toBe("value");
       expect(Object.fromEntries(headers.entries())).toStrictEqual({ foo: "value" });
     });
@@ -324,6 +331,7 @@ describe(Headers, () => {
       const headers = new Headers({ accept: "*/*" });
 
       headers.set("content-type", "application/json");
+
       expect(headers.get("accept")).toBe("*/*");
       expect(headers.get("content-type")).toBe("application/json");
     });
@@ -332,9 +340,11 @@ describe(Headers, () => {
       const headers = new Headers({ accept: "*/*" });
 
       headers.set("accept", "image/png");
+
       expect(headers.get("accept")).toBe("image/png");
 
       headers.set("AcCePt", "text/plain");
+
       expect(headers.get("accept")).toBe("text/plain");
     });
   });
@@ -344,6 +354,7 @@ describe(Headers, () => {
       const headers = new Headers({ accept: "*/*" });
 
       headers.append("content-type", "application/json");
+
       expect(headers.get("accept")).toBe("*/*");
       expect(headers.get("content-type")).toBe("application/json");
     });
@@ -352,6 +363,7 @@ describe(Headers, () => {
       const headers = new Headers({ accept: "*/*" });
 
       headers.append("accept", "image/png");
+
       expect(headers.get("accept")).toBe("*/*, image/png");
     });
 
@@ -359,6 +371,7 @@ describe(Headers, () => {
       const headers = new Headers({ accept: "*/*" });
 
       headers.append("Accept", "*/*");
+
       expect(headers.get("accept")).toBe("*/*, */*");
     });
 
@@ -366,6 +379,7 @@ describe(Headers, () => {
       const headers = new Headers({ accept: "*/*" });
 
       headers.append("accept", "  image/png  ");
+
       expect(headers.get("accept")).toBe("*/*, image/png");
     });
   });
@@ -389,6 +403,7 @@ describe(Headers, () => {
       const headers = new Headers({ accept: "*/*" });
 
       headers.delete("accept");
+
       expect(headers.has("accept")).toBe(false);
       expect(headers.has("AcCePt")).toBe(false);
       expect(headers.get("accept")).toBeNull();
@@ -399,6 +414,7 @@ describe(Headers, () => {
       const headers = new Headers({ accept: "*/*" });
 
       headers.delete("content-type");
+
       expect(headers.get("accept")).toBe("*/*");
       expect(headers.get("AcCePt")).toBe("*/*");
     });
@@ -412,6 +428,7 @@ describe(Headers, () => {
       headers.forEach((value, name) => {
         expect(value).toBe(headers.get(name));
         expect(headerSet.has(name)).toBe(false);
+
         headerSet.add(name);
       });
 
@@ -426,6 +443,7 @@ describe(Headers, () => {
       headers.forEach((value, name) => {
         expect(value).toBe(headers.get(name));
         expect(headerSet.has(name)).toBe(false);
+
         headerSet.add(name);
       });
 
