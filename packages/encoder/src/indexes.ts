@@ -20,7 +20,7 @@ for (let index = 0; index < BASE64_CHARS.length; index += 1)
 /**
  * Decode a base64 string into its raw bytes.
  *
- * @param input The base64-encoded string to decode.
+ * @param input - The base64-encoded string to decode.
  * @returns The decoded bytes.
  */
 export const decodeBase64 = (input: string): Uint8Array => {
@@ -55,7 +55,7 @@ export const decodeBase64 = (input: string): Uint8Array => {
 /**
  * Decode base64-encoded Uint16LE data into a {@link Uint16Array}.
  *
- * @param base64 The base64-encoded Uint16LE string to decode.
+ * @param base64 - The base64-encoded Uint16LE string to decode.
  * @returns The decoded Uint16 array.
  */
 const decodeIndex = (base64: string): Uint16Array => {

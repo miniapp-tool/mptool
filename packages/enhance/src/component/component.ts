@@ -68,7 +68,7 @@ export const handleProperties = (
 /**
  * 组件注册器
  *
- * @param options 注册选项
+ * @param options - 注册选项
  * @returns 返回组件实例ID
  */
 export const $Component: ComponentConstructor = <

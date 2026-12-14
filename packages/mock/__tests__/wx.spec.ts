@@ -24,6 +24,7 @@ describe("wx mock", () => {
     it("should return stored value", async () => {
       wx.setStorageSync("test-key", "test-value");
       const result = await wx.getStorage({ key: "test-key" });
+
       expect(result.data).toBe("test-value");
       expect(result.errMsg).toBe("getStorage:ok");
     });
@@ -36,6 +37,7 @@ describe("wx mock", () => {
           success: (res) => {
             expect(res.data).toStrictEqual({ foo: "bar" });
             expect(res.errMsg).toBe("getStorage:ok");
+
             resolve();
           },
         });
@@ -50,6 +52,7 @@ describe("wx mock", () => {
           },
           complete: (res) => {
             expect(res.errMsg).toBe("getStorage:fail data not found");
+
             resolve();
           },
         });
@@ -67,6 +70,7 @@ describe("wx mock", () => {
           complete: (res) => {
             expect(successCalled).toBe(true);
             expect(res.errMsg).toBe("getStorage:ok");
+
             resolve();
           },
         });
@@ -75,6 +79,7 @@ describe("wx mock", () => {
     it("should return promise without callbacks", async () => {
       wx.setStorageSync("promise-key", 12345);
       const result = await wx.getStorage({ key: "promise-key" });
+
       expect(result.data).toBe(12345);
     });
 
@@ -104,16 +109,19 @@ describe("wx mock", () => {
 
     it("should return stored string value", () => {
       wx.setStorageSync("sync-string", "hello");
+
       expect(wx.getStorageSync("sync-string")).toBe("hello");
     });
 
     it("should return stored object value", () => {
       wx.setStorageSync("sync-object", { foo: "bar" });
+
       expect(wx.getStorageSync("sync-object")).toStrictEqual({ foo: "bar" });
     });
 
     it("should return stored array value", () => {
       wx.setStorageSync("sync-array", [1, 2, 3]);
+
       expect(wx.getStorageSync("sync-array")).toStrictEqual([1, 2, 3]);
     });
 
@@ -133,6 +141,7 @@ describe("wx mock", () => {
   describe("setStorage", () => {
     it("should store value with promise", async () => {
       await wx.setStorage({ key: "promise-set", data: { a: 1 } });
+
       expect(wx.getStorageSync("promise-set")).toStrictEqual({ a: 1 });
     });
 
@@ -143,6 +152,7 @@ describe("wx mock", () => {
           data: { a: 1 },
           success: (res) => {
             expect(res.errMsg).toBe("setStorage:ok");
+
             resolve();
           },
         });
@@ -160,6 +170,7 @@ describe("wx mock", () => {
           complete: (res) => {
             expect(successCalled).toBe(true);
             expect(res.errMsg).toBe("setStorage:ok");
+
             resolve();
           },
         });
@@ -168,12 +179,14 @@ describe("wx mock", () => {
     it("should overwrite existing value", async () => {
       wx.setStorageSync("overwrite", "old");
       await wx.setStorage({ key: "overwrite", data: "new" });
+
       expect(wx.getStorageSync("overwrite")).toBe("new");
     });
 
     it("should store objects", async () => {
       const value = { nested: { list: [1, 2, 3] } };
       await wx.setStorage({ key: "object-set", data: value });
+
       expect(wx.getStorageSync("object-set")).toStrictEqual(value);
     });
   });
@@ -181,21 +194,25 @@ describe("wx mock", () => {
   describe("setStorageSync", () => {
     it("should store string value", () => {
       wx.setStorageSync("sync-set-string", "value");
+
       expect(wx.getStorageSync("sync-set-string")).toBe("value");
     });
 
     it("should store number value", () => {
       wx.setStorageSync("sync-set-number", 42);
+
       expect(wx.getStorageSync("sync-set-number")).toBe(42);
     });
 
     it("should store boolean value", () => {
       wx.setStorageSync("sync-set-boolean", false);
+
       expect(wx.getStorageSync("sync-set-boolean")).toBe(false);
     });
 
     it("should store null value", () => {
       wx.setStorageSync("sync-set-null", null);
+
       expect(wx.getStorageSync("sync-set-null")).toBeNull();
     });
   });
@@ -208,6 +225,7 @@ describe("wx mock", () => {
           key: "callback-remove",
           success: (res) => {
             expect(res.errMsg).toBe("removeStorage:ok");
+
             resolve();
           },
         });
@@ -226,6 +244,7 @@ describe("wx mock", () => {
             expect(successCalled).toBe(true);
             expect(res.errMsg).toBe("removeStorage:ok");
             expect(wx.getStorageSync("complete-remove-key")).toBe("");
+
             resolve();
           },
         });
@@ -233,6 +252,7 @@ describe("wx mock", () => {
 
     it("should handle removing non-existent key", async () => {
       await wx.removeStorage({ key: "nonexistent" });
+
       expect(wx.getStorageSync("nonexistent")).toBe("");
     });
   });
@@ -241,6 +261,7 @@ describe("wx mock", () => {
     it("should remove existing key", () => {
       wx.setStorageSync("remove-sync", "value");
       wx.removeStorageSync("remove-sync");
+
       expect(wx.getStorageSync("remove-sync")).toBe("");
     });
 
@@ -254,12 +275,14 @@ describe("wx mock", () => {
       wx.setStorageSync("key1", "value1");
       wx.setStorageSync("key2", "value2");
       wx.clearStorageSync();
+
       expect(wx.getStorageInfoSync().keys).toStrictEqual([]);
     });
 
     it("should return empty after clear", () => {
       wx.setStorageSync("any-key", "any-value");
       wx.clearStorageSync();
+
       expect(wx.getStorageSync("any-key")).toBe("");
     });
   });
@@ -271,6 +294,7 @@ describe("wx mock", () => {
         wx.clearStorage({
           success: (res) => {
             expect(res.errMsg).toBe("clearStorage:ok");
+
             resolve();
           },
         });
@@ -286,6 +310,7 @@ describe("wx mock", () => {
           complete: (res) => {
             expect(successCalled).toBe(true);
             expect(res.errMsg).toBe("clearStorage:ok");
+
             resolve();
           },
         });
@@ -294,6 +319,7 @@ describe("wx mock", () => {
     it("should clear storage with promise", async () => {
       wx.setStorageSync("promise-clear-key", "promise-clear-value");
       await wx.clearStorage();
+
       expect(wx.getStorageSync("promise-clear-key")).toBe("");
     });
   });
@@ -308,6 +334,7 @@ describe("wx mock", () => {
           success: (res) => {
             expect(res.dataList).toStrictEqual(["value1", "value2"]);
             expect(res.errMsg).toBe("batchGetStorage:ok");
+
             resolve();
           },
         });
@@ -325,6 +352,7 @@ describe("wx mock", () => {
           complete: (res) => {
             expect(successCalled).toBe(true);
             expect(res.errMsg).toBe("batchGetStorage:ok");
+
             resolve();
           },
         });
@@ -336,6 +364,7 @@ describe("wx mock", () => {
       const res = await wx.batchGetStorage({
         keyList: ["batch-promise-1", "batch-promise-2"],
       });
+
       expect(res.dataList).toStrictEqual([{ a: 1 }, { b: 2 }]);
     });
 
@@ -387,6 +416,7 @@ describe("wx mock", () => {
             expect(res.errMsg).toBe("batchSetStorage:ok");
             expect(wx.getStorageSync("batch-set-1")).toBe("value1");
             expect(wx.getStorageSync("batch-set-2")).toBe("value2");
+
             resolve();
           },
         });
@@ -404,6 +434,7 @@ describe("wx mock", () => {
             expect(successCalled).toBe(true);
             expect(res.errMsg).toBe("batchSetStorage:ok");
             expect(wx.getStorageSync("complete-batch-set-key")).toBe("value");
+
             resolve();
           },
         });
@@ -416,6 +447,7 @@ describe("wx mock", () => {
           { key: "batch-promise-set-2", value: { nested: true } },
         ],
       });
+
       expect(wx.getStorageSync("batch-promise-set-1")).toBe(123);
       expect(wx.getStorageSync("batch-promise-set-2")).toStrictEqual({ nested: true });
     });
@@ -425,6 +457,7 @@ describe("wx mock", () => {
       await wx.batchSetStorage({
         kvList: [{ key: "overwrite-batch", value: "updated" }],
       });
+
       expect(wx.getStorageSync("overwrite-batch")).toBe("updated");
     });
   });
@@ -436,6 +469,7 @@ describe("wx mock", () => {
         { key: "sync-batch-2", value: "value2" },
         { key: "sync-batch-3", value: 42 },
       ]);
+
       expect(wx.getStorageSync("sync-batch-1")).toBe("value1");
       expect(wx.getStorageSync("sync-batch-2")).toBe("value2");
       expect(wx.getStorageSync("sync-batch-3")).toBe(42);
@@ -444,6 +478,7 @@ describe("wx mock", () => {
     it("should overwrite existing values", () => {
       wx.setStorageSync("sync-overwrite", "original");
       wx.batchSetStorageSync([{ key: "sync-overwrite", value: "new-value" }]);
+
       expect(wx.getStorageSync("sync-overwrite")).toBe("new-value");
     });
   });
@@ -451,6 +486,7 @@ describe("wx mock", () => {
   describe("getRealtimeLogManager", () => {
     it("should return console-like object", () => {
       const logger = wx.getRealtimeLogManager();
+
       expect(logger).toHaveProperty("debug");
       expect(logger).toHaveProperty("error");
       expect(logger).toHaveProperty("info");
@@ -480,6 +516,7 @@ describe("wx mock", () => {
   describe("getLogManager", () => {
     it("should return console-like object", () => {
       const logger = wx.getLogManager();
+
       expect(logger).toHaveProperty("debug");
       expect(logger).toHaveProperty("error");
       expect(logger).toHaveProperty("info");
@@ -499,6 +536,7 @@ describe("wx mock", () => {
             expect(result.keys).toContain("info-key-2");
             expect(result.currentSize).toBeGreaterThan(0);
             expect(result.limitSize).toBe(1024 * 10);
+
             resolve();
           },
         });
@@ -514,6 +552,7 @@ describe("wx mock", () => {
           complete: (res) => {
             expect(successCalled).toBe(true);
             expect(res.errMsg).toBe("getStorageInfo:ok");
+
             resolve();
           },
         });
@@ -522,6 +561,7 @@ describe("wx mock", () => {
     it("should return promise without callbacks", async () => {
       wx.setStorageSync("promise-info-key", "value");
       const result = await wx.getStorageInfo();
+
       expect(result.keys).toContain("promise-info-key");
     });
   });
@@ -531,6 +571,7 @@ describe("wx mock", () => {
       wx.setStorageSync("sync-info-1", "value1");
       wx.setStorageSync("sync-info-2", "value2");
       const result = wx.getStorageInfoSync();
+
       expect(result.keys).toContain("sync-info-1");
       expect(result.keys).toContain("sync-info-2");
       expect(result.limitSize).toBe(1024 * 10);
@@ -538,6 +579,7 @@ describe("wx mock", () => {
 
     it("should return empty keys when no storage", () => {
       const result = wx.getStorageInfoSync();
+
       expect(result.keys).toStrictEqual([]);
     });
   });

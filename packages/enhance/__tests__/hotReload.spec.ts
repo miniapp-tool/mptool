@@ -25,8 +25,8 @@ describe("page hot reload", () => {
   /**
    * 模拟 wx.request 立即返回指定代码
    *
-   * @param code 返回的响应体代码
-   * @param statusCode 响应状态码，默认 200
+   * @param code - 返回的响应体代码
+   * @param statusCode - 响应状态码，默认 200
    */
   const mockRequest = (code: string, statusCode = 200): void => {
     (globalThis as unknown as { wx: Record<string, unknown> }).wx.request = (option: {
@@ -433,6 +433,7 @@ describe("page hot reload", () => {
       const asyncInstance = { data: {} };
 
       getOptions().onLoad?.call(asyncInstance);
+
       expect(() => getOptions().onReady?.call(asyncInstance)).not.toThrow();
     } finally {
       delete (globalThis as Record<PropertyKey, unknown>)[HOT_RELOAD_FUNCTION_KEY];
@@ -473,10 +474,12 @@ describe("page hot reload", () => {
       $Page("hotReloadPendingEmpty", {});
 
       getOptions().onLoad?.call(instance);
+
       expect(getPendingHotReloadCount()).toBe(1);
 
       // nginx 对不存在的文件返回 200 空响应体：确定没有热更新，释放实例
       handlers.success("", 200);
+
       expect(getPendingHotReloadCount()).toBe(0);
     } finally {
       delete (globalThis as Record<PropertyKey, unknown>)[HOT_RELOAD_FUNCTION_KEY];
@@ -499,9 +502,11 @@ describe("page hot reload", () => {
       $Page("hotReloadPending404", {});
 
       getOptions().onLoad?.call(instance);
+
       expect(getPendingHotReloadCount()).toBe(1);
 
       handlers.success("return {};", 404);
+
       expect(getPendingHotReloadCount()).toBe(0);
     } finally {
       delete (globalThis as Record<PropertyKey, unknown>)[HOT_RELOAD_FUNCTION_KEY];
@@ -524,9 +529,11 @@ describe("page hot reload", () => {
       $Page("hotReloadPendingInvalid", {});
 
       getOptions().onLoad?.call(instance);
+
       expect(getPendingHotReloadCount()).toBe(1);
 
       handlers.success("return 42;", 200);
+
       expect(getPendingHotReloadCount()).toBe(0);
     } finally {
       delete (globalThis as Record<PropertyKey, unknown>)[HOT_RELOAD_FUNCTION_KEY];
@@ -549,9 +556,11 @@ describe("page hot reload", () => {
       $Page("hotReloadPendingThrow", {});
 
       getOptions().onLoad?.call(instance);
+
       expect(getPendingHotReloadCount()).toBe(1);
 
       handlers.success("return {", 200);
+
       expect(getPendingHotReloadCount()).toBe(0);
     } finally {
       delete (globalThis as Record<PropertyKey, unknown>)[HOT_RELOAD_FUNCTION_KEY];
@@ -574,9 +583,11 @@ describe("page hot reload", () => {
       $Page("hotReloadPendingFail", {});
 
       getOptions().onLoad?.call(instance);
+
       expect(getPendingHotReloadCount()).toBe(1);
 
       handlers.fail("request:fail timeout");
+
       expect(getPendingHotReloadCount()).toBe(0);
     } finally {
       delete (globalThis as Record<PropertyKey, unknown>)[HOT_RELOAD_FUNCTION_KEY];
@@ -599,9 +610,11 @@ describe("page hot reload", () => {
       $Page("hotReloadPendingSuccess", {});
 
       getOptions().onLoad?.call(instance);
+
       expect(getPendingHotReloadCount()).toBe(1);
 
       handlers.success("return { method() { return 1; } };");
+
       expect(getPendingHotReloadCount()).toBe(0);
       expect((instance as { method?: () => number }).method?.()).toBe(1);
     } finally {
@@ -625,10 +638,12 @@ describe("page hot reload", () => {
       $Page("hotReloadUnload", {});
 
       getOptions().onLoad?.call(instance);
+
       expect(getPendingHotReloadCount()).toBe(1);
 
       // 页面在拉取完成前卸载：实例不得继续等待，否则晚到的方法会补挂到已关闭页面
       getOptions().onUnload?.call(instance);
+
       expect(getPendingHotReloadCount()).toBe(0);
 
       handlers.success("return { onHotReload() { this.data.applied = true; } };");
@@ -715,14 +730,17 @@ describe("page hot reload", () => {
     $Page("hotReloadTimeout", {});
 
     getOptions().onLoad?.call(instance);
+
     expect(getPendingHotReloadCount()).toBe(1);
 
     // 超时：等待中的实例被释放，晚到的响应不会再补挂
     vi.advanceTimersByTime(50);
+
     expect(getPendingHotReloadCount()).toBe(0);
 
     // 超时后允许重新注册并重新拉取
     $Page("hotReloadTimeout", {});
+
     expect(requestCount).toBe(2);
   });
 
@@ -745,12 +763,14 @@ describe("page hot reload", () => {
     capturePageOptions();
 
     $Page("hotReloadClear", {});
+
     expect(requestCount).toBe(1);
 
     // OTA 场景：清掉缓存后重新注册会再次拉取
     clearHotReloadCache("hotReloadClear");
 
     $Page("hotReloadClear", {});
+
     expect(requestCount).toBe(2);
   });
 
@@ -774,10 +794,12 @@ describe("page hot reload", () => {
     const instance = {};
 
     $Page("hotReloadCached", {});
+
     expect(requestCount).toBe(1);
 
     // 已有缓存：重复注册直接复用，不再发请求
     $Page("hotReloadCached", {});
+
     expect(requestCount).toBe(1);
 
     getOptions().onLoad?.call(instance);
@@ -804,6 +826,7 @@ describe("page hot reload", () => {
       // 同一页面注册多个实例：都登记在同一个等待集合里
       getOptions().onLoad?.call(first);
       getOptions().onLoad?.call(second);
+
       expect(getPendingHotReloadCount()).toBe(2);
 
       handlers.success("return { method() { return 1; } };");
@@ -834,10 +857,12 @@ describe("page hot reload", () => {
 
       getOptions().onLoad?.call(first);
       getOptions().onLoad?.call(second);
+
       expect(getPendingHotReloadCount()).toBe(2);
 
       // 只卸载一个实例：等待集合仍然保留，另一个实例照常补挂
       getOptions().onUnload?.call(first);
+
       expect(getPendingHotReloadCount()).toBe(1);
 
       handlers.success("return { onHotReload() { this.data.applied = true; } };");
@@ -873,9 +898,11 @@ describe("page hot reload", () => {
       $Page("hotReloadLateResponse", {});
 
       getOptions().onLoad?.call(instance);
+
       expect(getPendingHotReloadCount()).toBe(1);
 
       vi.advanceTimersByTime(50);
+
       expect(getPendingHotReloadCount()).toBe(0);
 
       // 超时后到达的成功 / 失败回调都不再被处理
@@ -910,15 +937,18 @@ describe("page hot reload", () => {
 
     try {
       $Page("hotReloadClearTimer", {});
+
       expect(requestCount).toBe(1);
       expect(vi.getTimerCount()).toBe(1);
 
       // 清除单个页面的缓存时也要清掉它的超时定时器，避免残留 timer
       clearHotReloadCache("hotReloadClearTimer");
+
       expect(vi.getTimerCount()).toBe(0);
 
       // 清除后重新注册会重新拉取
       $Page("hotReloadClearTimer", {});
+
       expect(requestCount).toBe(2);
     } finally {
       vi.useRealTimers();
@@ -946,25 +976,30 @@ describe("page hot reload", () => {
     try {
       // 第一次注册启动 Fetch #1
       $Page("hotReloadABA", {});
+
       expect(callbacks).toHaveLength(1);
 
       // Fetch #1 仍在途时清除缓存并重新注册，启动 Fetch #2
       clearHotReloadCache("hotReloadABA");
       $Page("hotReloadABA", {});
+
       expect(callbacks).toHaveLength(2);
 
       const instance = { data: {} } as { data: Record<string, unknown>; ver?: () => number };
 
       getOptions().onLoad?.call(instance);
+
       expect(getPendingHotReloadCount()).toBe(1);
 
       // Fetch #1 的过期响应先返回：必须被忽略，不能结束或覆盖 Fetch #2
       callbacks[0]({ statusCode: 200, data: "return { ver() { return 1; } };" });
+
       expect(getPendingHotReloadCount()).toBe(1);
       expect(instance.ver).toBeUndefined();
 
       // Fetch #2 的响应返回：正常生效
       callbacks[1]({ statusCode: 200, data: "return { ver() { return 2; } };" });
+
       expect(getPendingHotReloadCount()).toBe(0);
       expect(instance.ver?.()).toBe(2);
     } finally {
@@ -990,6 +1025,7 @@ describe("page hot reload", () => {
       $Page("hotReloadUnknownUnload", {});
 
       getOptions().onLoad?.call(instance);
+
       expect(getPendingHotReloadCount()).toBe(1);
 
       // 卸载一个没有登记过的实例：不得误删其它等待中的实例
@@ -1024,6 +1060,7 @@ describe("page hot reload", () => {
 
       // 响应先到并结束拉取，超时定时器被清理；即使其回调仍然被触发，也必须被忽略
       resolveRequest("return { settled() { return 1; } };");
+
       expect(getPendingHotReloadCount()).toBe(0);
 
       expect(timeoutCallback).toBeTypeOf("function");

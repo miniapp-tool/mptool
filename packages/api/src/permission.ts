@@ -5,9 +5,9 @@ import { showModal } from "./ui/index.js";
 /**
  * 权限申请流程
  *
- * @param scope 权限 scope
- * @param run 目标操作
- * @param denyMessage 用户拒绝权限时的提示
+ * @param scope - 权限 scope
+ * @param run - 目标操作
+ * @param denyMessage - 用户拒绝权限时的提示
  * @returns 权限申请结果
  */
 export const withScope = (

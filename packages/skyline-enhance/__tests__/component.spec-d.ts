@@ -124,7 +124,8 @@ describe($Component, () => {
         custom: 1,
         methods: {
           f() {
-            void this.custom;
+            // oxlint-disable-next-line no-unused-expressions -- 刻意访问以验证属性不存在
+            this.custom;
           },
         },
       }),
@@ -169,7 +170,8 @@ describe($Component, () => {
       },
       methods: {
         myMethod() {
-          void this.data._b; // 纯数据字段可以在 this.data 中获取
+          // oxlint-disable-next-line no-unused-expressions -- 刻意访问以验证类型
+          this.data._b; // 纯数据字段可以在 this.data 中获取
           this.setData({
             c: true, // 普通数据字段
             _d: true, // 纯数据字段
@@ -292,6 +294,7 @@ describe($Component, () => {
           expectTypeOf(channel).toEqualTypeOf<
             WechatMiniprogram.EventChannel | WechatMiniprogram.EmptyEventChannel
           >();
+
           channel.emit?.("test", {});
           channel.on?.("xxx", () => {});
 

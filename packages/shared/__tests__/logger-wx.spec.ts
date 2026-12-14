@@ -25,8 +25,10 @@ describe("logger in wx environment", () => {
 
     mockWx.env.DEBUG = false;
     mod.debug("hidden");
+
     expect(calls).toStrictEqual([]);
     expect(debugSpy).not.toHaveBeenCalled();
+
     debugSpy.mockRestore();
 
     // DEBUG 为 true 时 debug 通过 realtime manager 输出，并同步到控制台
@@ -34,18 +36,23 @@ describe("logger in wx environment", () => {
 
     mockWx.env.DEBUG = true;
     mod.debug("shown");
+
     expect(calls).toStrictEqual(["info:debug,shown"]);
     expect(debugSpy2).toHaveBeenCalledWith("shown");
+
     debugSpy2.mockRestore();
     calls.length = 0;
 
     mod.info("a");
     mod.warn("b");
     mod.error("c");
+
     expect(calls).toStrictEqual(["info:a", "warn:b", "error:c"]);
+
     calls.length = 0;
 
     mod.filter("msg");
+
     expect(calls).toStrictEqual(["filter:msg"]);
   });
 });

@@ -10,7 +10,7 @@ export interface NavigatorMethods {
    *
    * 本函数是 `wx.navigateTo` 的封装，`pageName` 可以带上 `queryString`
    *
-   * @param pageName 页面名称或页面的路径
+   * @param pageName - 页面名称或页面的路径
    *
    *   示例：
    *
@@ -25,7 +25,7 @@ export interface NavigatorMethods {
    *
    * 本函数是 `wx.redirectTo` 的封装，`pageName` 可以带上 `queryString`
    *
-   * @param pageName 页面名称或页面的路径
+   * @param pageName - 页面名称或页面的路径
    *
    *   示例：
    *
@@ -42,7 +42,7 @@ export interface NavigatorMethods {
    * 本函数是 `wx.switchTab` 的封装。`wx.switchTab` 不支持参数：`@mptool/enhance` 中路径参数只用于触发 `onNavigate`，
    * `@mptool/skyline-enhance` 中路径参数会被忽略。
    *
-   * @param pageName 页面名称或页面的路径
+   * @param pageName - 页面名称或页面的路径
    *
    *   示例：
    *
@@ -57,7 +57,7 @@ export interface NavigatorMethods {
    *
    * 本函数是 `wx.reLaunch` 的封装，`pageName` 可以带上 `queryString`
    *
-   * @param pageName 页面名称或页面的路径
+   * @param pageName - 页面名称或页面的路径
    *
    *   示例：
    *
@@ -70,7 +70,7 @@ export interface NavigatorMethods {
   /**
    * 返回上一页，`wx.navigateBack` 的封装
    *
-   * @param delta 返回的层数，默认为 `1`
+   * @param delta - 返回的层数，默认为 `1`
    *
    *   示例：
    *

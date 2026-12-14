@@ -154,6 +154,7 @@ describe("storage normalisation", () => {
           complete: (res) => {
             expect(res.errMsg).toBe("setStorage:fail exceed storage max size 10Mb");
             expect(wx.getStorageInfoSync().keys).toStrictEqual([]);
+
             resolve();
           },
         });
@@ -206,9 +207,11 @@ describe("storage normalisation", () => {
 
     it("should count key and value bytes", () => {
       wx.setStorageSync("k", "x".repeat(KB));
+
       expect(wx.getStorageInfoSync().currentSize).toBe(2);
 
       wx.setStorageSync("k".repeat(1024), "x");
+
       expect(wx.getStorageInfoSync().currentSize).toBeGreaterThanOrEqual(2);
     });
 
@@ -228,10 +231,12 @@ describe("storage normalisation", () => {
     it("should go back to 1 after remove and clear", () => {
       wx.setStorageSync("removed", "x".repeat(KB));
       wx.removeStorageSync("removed");
+
       expect(wx.getStorageInfoSync().currentSize).toBe(1);
 
       wx.setStorageSync("cleared", "x".repeat(KB));
       wx.clearStorageSync();
+
       expect(wx.getStorageInfoSync().currentSize).toBe(1);
     });
 

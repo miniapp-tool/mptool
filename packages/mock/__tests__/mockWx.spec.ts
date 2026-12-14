@@ -101,6 +101,7 @@ describe("mockWx control plane", () => {
       expect((await callApi("getNetworkType")).ok).toBe(false);
 
       handle.dispose();
+
       expect(handle.count).toBe(1);
       expect((await callApi("getNetworkType")).ok).toBe(true);
     });
@@ -225,6 +226,7 @@ describe("mockWx control plane", () => {
       expect(mockWx.calls("getNetworkType")).toHaveLength(2);
 
       mockWx.clearCalls("getNetworkType");
+
       expect(mockWx.calls("getNetworkType")).toHaveLength(0);
     });
 
@@ -314,9 +316,11 @@ describe("mockWx control plane", () => {
 
     it("should attach errCode for noent and permission failures", () => {
       mockWx.failNext("getStorageSync", { path: "a.txt", type: "noent" });
+
       expect(catchFailure()).toMatchObject({ errCode: 1300002, errMsg: /no such file/u });
 
       mockWx.failNext("getStorageSync", { type: "permission" });
+
       expect(catchFailure()).toMatchObject({ errCode: 1300014 });
     });
 
@@ -389,9 +393,11 @@ describe("mockWx control plane", () => {
         wx.request({ success, url: "https://example.com/api" });
 
         await vi.advanceTimersByTimeAsync(10);
+
         expect(success).not.toHaveBeenCalled();
 
         await vi.advanceTimersByTimeAsync(10);
+
         expect(success).toHaveBeenCalledTimes(1);
         expect(success).toHaveBeenCalledWith(expect.objectContaining({ statusCode: 200 }));
       } finally {
@@ -403,6 +409,7 @@ describe("mockWx control plane", () => {
   describe("reset", () => {
     it("should clear the call log", () => {
       void wx.getNetworkType({});
+
       expect(mockWx.calls("getNetworkType")).toHaveLength(1);
 
       mockWx.reset();

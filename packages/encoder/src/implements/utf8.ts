@@ -25,8 +25,8 @@ class UTF8Decoder implements Decoder {
   }
 
   /**
-   * @param stream The stream of bytes being decoded.
-   * @param bite The next byte read from the stream.
+   * @param stream - The stream of bytes being decoded.
+   * @param bite - The next byte read from the stream.
    * @returns The next code point(s) decoded, or null if not enough data exists in the input stream
    *   to decode a complete code point.
    */
@@ -148,8 +148,8 @@ class UTF8Encoder implements Encoder {
   }
 
   /**
-   * @param _stream Input stream.
-   * @param codePoint Next code point read from the stream.
+   * @param _stream - Input stream.
+   * @param codePoint - Next code point read from the stream.
    * @returns Byte(s) to emit.
    */
   // oxlint-disable-next-line class-methods-use-this

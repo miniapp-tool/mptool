@@ -43,7 +43,7 @@ export interface EmitterInstance<Events> {
 /**
  * Tiny (~300b) functional event emitter / pubsub.
  *
- * @param all An optional event handler map to use as the backing store for the emitter's events.
+ * @param all - An optional event handler map to use as the backing store for the emitter's events.
  *   Use
  * @returns Emitter
  */
@@ -59,8 +59,8 @@ export const Emitter = <Events>(
     /**
      * 为特定事件类型注册处理函数
      *
-     * @param type 监听的事件类型，使用 `'*'` 监听所有事件
-     * @param handler 待添加的响应函数
+     * @param type - 监听的事件类型，使用 `'*'` 监听所有事件
+     * @param handler - 待添加的响应函数
      */
     on: <Key extends keyof Events>(type: Key, handler: GenericEventHandler): void => {
       const handlers: GenericEventHandler[] | undefined = all.get(type);
@@ -74,8 +74,8 @@ export const Emitter = <Events>(
      *
      * 如果省略 `handler`，给定类型的所有事件均被忽略
      *
-     * @param type 取消监听的事件类型，使用 `'*'` 取消监听所有事件
-     * @param handler 待移除的响应函数
+     * @param type - 取消监听的事件类型，使用 `'*'` 取消监听所有事件
+     * @param handler - 待移除的响应函数
      */
     off: <Key extends keyof Events>(type: Key, handler?: GenericEventHandler): void => {
       const handlers: GenericEventHandler[] | undefined = all.get(type);
@@ -94,8 +94,8 @@ export const Emitter = <Events>(
      *
      * 注意，手动调用 `'*'` 事件不被支持
      *
-     * @param type 待触发的事件类型
-     * @param event 传递给所有响应函数的事件
+     * @param type - 待触发的事件类型
+     * @param event - 传递给所有响应函数的事件
      */
     emit: <Key extends keyof Events>(type: Key, event?: Events[Key]): void => {
       let handlers = all.get(type);
@@ -138,8 +138,8 @@ export const Emitter = <Events>(
      *
      * 注意，手动调用 `'*'` 事件不被支持
      *
-     * @param type 待触发的事件类型
-     * @param event 传递给所有响应函数的事件
+     * @param type - 待触发的事件类型
+     * @param event - 传递给所有响应函数的事件
      */
     emitAsync: async <Key extends keyof Events>(type: Key, event?: Events[Key]): Promise<void> => {
       await Promise.all(

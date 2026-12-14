@@ -4,8 +4,8 @@ export interface InstanceEmitterMethods {
   /**
    * 为特定事件类型注册处理函数
    *
-   * @param type 监听的事件类型，使用 `'*'` 监听所有事件
-   * @param handler 待添加的响应函数
+   * @param type - 监听的事件类型，使用 `'*'` 监听所有事件
+   * @param handler - 待添加的响应函数
    */
   $on: UserEmitter["on"];
   /**
@@ -13,8 +13,8 @@ export interface InstanceEmitterMethods {
    *
    * 如果省略 `handler`，给定类型的所有事件均被忽略
    *
-   * @param type 取消监听的事件类型，使用 `'*'` 取消监听所有事件
-   * @param handler 待移除的响应函数
+   * @param type - 取消监听的事件类型，使用 `'*'` 取消监听所有事件
+   * @param handler - 待移除的响应函数
    */
   $off: UserEmitter["off"];
   /**
@@ -24,8 +24,8 @@ export interface InstanceEmitterMethods {
    *
    * 注意，手动调用 `'*'` 事件不被支持
    *
-   * @param type 待触发的事件类型
-   * @param event 传递给所有响应函数的事件
+   * @param type - 待触发的事件类型
+   * @param event - 传递给所有响应函数的事件
    */
   $emit: UserEmitter["emit"];
   /**
@@ -37,8 +37,8 @@ export interface InstanceEmitterMethods {
    *
    * 注意，手动调用 `'*'` 事件不被支持
    *
-   * @param type 待触发的事件类型
-   * @param event 传递给所有响应函数的事件
+   * @param type - 待触发的事件类型
+   * @param event - 传递给所有响应函数的事件
    */
   $emitAsync: UserEmitter["emitAsync"];
 }

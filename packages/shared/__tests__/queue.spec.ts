@@ -19,6 +19,7 @@ describe(funcQueue, () => {
 
       setTimeout(() => {
         expect(result).toStrictEqual([1, 2, 3]);
+
         resolve();
       }, 200);
     }));
@@ -46,6 +47,7 @@ describe(funcQueue, () => {
       }, 120);
       setTimeout(() => {
         expect(count).toBe(5);
+
         resolve();
       }, 170);
     }));
@@ -65,6 +67,7 @@ describe(funcQueue, () => {
 
       setTimeout(() => {
         expect(fn).not.toHaveBeenCalled();
+
         resolve();
       }, 50);
     }));
@@ -87,6 +90,7 @@ describe(funcQueue, () => {
       setTimeout(() => {
         expect(results).toStrictEqual([1, 2]);
         expect(queue.running).toBe(0);
+
         resolve();
       }, 20);
     }));
@@ -110,6 +114,7 @@ describe(funcQueue, () => {
       setTimeout(() => {
         expect(results).toStrictEqual(["first", "second"]);
         expect(queue.running).toBe(0);
+
         spy.mockRestore();
         resolve();
       }, 20);
@@ -131,6 +136,7 @@ describe(funcQueue, () => {
 
       setTimeout(() => {
         expect(results).toStrictEqual(["second"]);
+
         spy.mockRestore();
         resolve();
       }, 20);

@@ -27,7 +27,7 @@ const checkEnv = (): void => {
 /**
  * Extract the message of a wx / file-system error.
  *
- * @param err Error thrown by wx
+ * @param err - Error thrown by wx
  * @returns The error message
  */
 const getErrorMessage = (err: unknown): string => {
@@ -48,7 +48,7 @@ const getErrorMessage = (err: unknown): string => {
  * A missing file is a normal branch for the read helpers; every other failure (permission, IO,
  * invalid path) must not be reported as "does not exist".
  *
- * @param err Error thrown by wx
+ * @param err - Error thrown by wx
  * @returns Whether the target does not exist
  */
 const isNotFoundError = (err: unknown): boolean => {
@@ -63,8 +63,8 @@ const isNotFoundError = (err: unknown): boolean => {
 /**
  * Normalize a wx / file-system error into an `MpError`.
  *
- * @param path Path passed to the API
- * @param err Error thrown by wx
+ * @param path - Path passed to the API
+ * @param err - Error thrown by wx
  * @returns Normalized error
  */
 const createFileError = (path: string, err: unknown): MpError => {
@@ -108,7 +108,7 @@ export const dirname = (path: string): string => path.split("/").slice(0, -1).jo
  * would climb above the user directory (e.g. `../other-file` or `a/../../b`) throws instead of
  * touching files outside the app sandbox.
  *
- * @param path User-relative path
+ * @param path - User-relative path
  * @returns Normalized relative path
  */
 const normalizePath = (path: string): string => {
@@ -135,7 +135,7 @@ const normalizePath = (path: string): string => {
 /**
  * Resolve a user-relative path to a file system path inside the user data directory.
  *
- * @param path User-relative path
+ * @param path - User-relative path
  * @returns Absolute path inside the user data directory
  */
 const resolvePath = (path: string): string => `${getUserPath()}/${normalizePath(path)}`;
@@ -143,7 +143,7 @@ const resolvePath = (path: string): string => `${getUserPath()}/${normalizePath(
 /**
  * 判断文件或文件夹是否存在
  *
- * @param path 文件或文件夹路径
+ * @param path - 文件或文件夹路径
  * @returns 是否存在
  */
 export const exists = (path: string): boolean => {
@@ -165,7 +165,7 @@ export const exists = (path: string): boolean => {
 /**
  * 是否是文件
  *
- * @param path 文件路径
+ * @param path - 文件路径
  * @returns 是否是文件
  */
 export const isFile = (path: string): boolean =>
@@ -175,7 +175,7 @@ export const isFile = (path: string): boolean =>
 /**
  * 是否是文件夹
  *
- * @param path 文件夹路径
+ * @param path - 文件夹路径
  * @returns 是否是文件夹
  */
 export const isDir = (path: string): boolean =>
@@ -187,8 +187,8 @@ export const isDir = (path: string): boolean =>
  *
  * 传入 `type` 可以略微提升删除性能
  *
- * @param path 要删除的文件或文件夹路径
- * @param type 要删除的类型
+ * @param path - 要删除的文件或文件夹路径
+ * @param type - 要删除的类型
  */
 export const rm = (path: string, type: "dir" | "file" = isDir(path) ? "dir" : "file"): void => {
   const target = resolvePath(path);
@@ -219,7 +219,7 @@ export const rm = (path: string, type: "dir" | "file" = isDir(path) ? "dir" : "f
 /**
  * 列出目录下内容
  *
- * @param path 目录路径
+ * @param path - 目录路径
  * @returns 目录下的文件和文件夹列表，若目录不存在则返回空数组
  */
 export const ls = (path: string): string[] => {
@@ -252,8 +252,8 @@ interface ReadFile {
 /**
  * 文件管理器读取文件包装
  *
- * @param path 待读取文件相对用户文件夹的路径
- * @param encoding 文件的编码格式，默认 `utf-8`
+ * @param path - 待读取文件相对用户文件夹的路径
+ * @param encoding - 文件的编码格式，默认 `utf-8`
  * @returns 文件内容
  */
 export const readFile = (<T extends FileEncoding>(
@@ -290,8 +290,8 @@ export const readFile = (<T extends FileEncoding>(
 /**
  * 读取并解析 JSON 文件
  *
- * @param path JSON 文件路径，无需后缀
- * @param encoding 文件的编码格式，默认 `utf-8`
+ * @param path - JSON 文件路径，无需后缀
+ * @param encoding - 文件的编码格式，默认 `utf-8`
  * @returns JSON 文件内容
  */
 export const readJSON = <T = unknown>(
@@ -330,8 +330,8 @@ export const readJSON = <T = unknown>(
 /**
  * 创建目录
  *
- * @param path 要创建的目录路径
- * @param recursive 是否递归
+ * @param path - 要创建的目录路径
+ * @param recursive - 是否递归
  */
 export const mkdir = (path: string, recursive = true): void => {
   const target = resolvePath(path);
@@ -347,8 +347,8 @@ export const mkdir = (path: string, recursive = true): void => {
 /**
  * 保存文件
  *
- * @param tempFilePath 缓存文件路径
- * @param path 保存文件路径
+ * @param tempFilePath - 缓存文件路径
+ * @param path - 保存文件路径
  * @returns 保存后的文件路径
  * @throws {MpError} 保存失败时抛出
  */
@@ -379,8 +379,8 @@ export type SaveOnlineFilePromise = Promise<string> & {
 /**
  * 保存在线文件
  *
- * @param onlinePath 在线文件路径
- * @param localPath 本地保存路径
+ * @param onlinePath - 在线文件路径
+ * @param localPath - 本地保存路径
  * @returns 本地文件路径，并附带底层下载任务
  */
 export const saveOnlineFile = (onlinePath: string, localPath: string): SaveOnlineFilePromise => {
@@ -434,7 +434,7 @@ export const saveOnlineFile = (onlinePath: string, localPath: string): SaveOnlin
 /**
  * 是否是二进制数据（`ArrayBuffer` 或 `ArrayBuffer` 视图）
  *
- * @param data 待判断的数据
+ * @param data - 待判断的数据
  * @returns 是否是二进制数据
  */
 const isBinaryData = (data: unknown): data is ArrayBuffer | ArrayBufferView =>
@@ -443,7 +443,7 @@ const isBinaryData = (data: unknown): data is ArrayBuffer | ArrayBufferView =>
 /**
  * 转为 `ArrayBuffer`，并保留视图的偏移与长度
  *
- * @param data 待转换的视图
+ * @param data - 待转换的视图
  * @returns 只包含该视图可见字节的 `ArrayBuffer`
  */
 const toArrayBuffer = (data: ArrayBufferView): ArrayBuffer =>
@@ -456,9 +456,9 @@ const toArrayBuffer = (data: ArrayBufferView): ArrayBuffer =>
  * - `ArrayBuffer` / `TypedArray` / `DataView` 按二进制原样写入
  * - 其他数据按 JSON 序列化写入（与旧版本行为一致），无法序列化时写入空字符串
  *
- * @param path 写入文件的路径，若父文件夹不存在会自动创建
- * @param data 写入文件的数据，可接受字符串、二进制数据或任意可序列化的数据
- * @param encoding 文件编码选项，二进制数据默认 `binary`，其余默认 `utf-8`
+ * @param path - 写入文件的路径，若父文件夹不存在会自动创建
+ * @param data - 写入文件的数据，可接受字符串、二进制数据或任意可序列化的数据
+ * @param encoding - 文件编码选项，二进制数据默认 `binary`，其余默认 `utf-8`
  */
 export const writeFile = <T = unknown>(
   path: string,
@@ -487,9 +487,9 @@ export const writeFile = <T = unknown>(
  * `undefined`/`null` instead. Those inputs are rejected with an `MpError` so the mistake is visible
  * at the call site.
  *
- * @param path 写入文件的路径，不含 `.json`，若父文件夹不存在会自动创建
- * @param data 写入文件的数据，必须是可 JSON 序列化的数据
- * @param encoding 文件编码选项，默认 `utf-8`
+ * @param path - 写入文件的路径，不含 `.json`，若父文件夹不存在会自动创建
+ * @param data - 写入文件的数据，必须是可 JSON 序列化的数据
+ * @param encoding - 文件编码选项，默认 `utf-8`
  * @throws {MpError} 数据不可 JSON 序列化时抛出
  */
 export const writeJSON = <T = unknown>(
@@ -517,9 +517,9 @@ export const writeJSON = <T = unknown>(
 /**
  * 解压文件
  *
- * @param zipFilePath 压缩文件路径
- * @param targetPath 解压路径
- * @param successFunc 回调函数
+ * @param zipFilePath - 压缩文件路径
+ * @param targetPath - 解压路径
+ * @param successFunc - 回调函数
  */
 export const unzip = (zipFilePath: string, targetPath: string): Promise<void> =>
   new Promise((resolve, reject) => {

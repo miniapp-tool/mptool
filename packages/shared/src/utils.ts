@@ -2,8 +2,8 @@
 /**
  * 包装函数，先执行 wrapper ，然后执行原函数
  *
- * @param original 原函数
- * @param pre 预执行函数
+ * @param original - 原函数
+ * @param pre - 预执行函数
  * @returns 包装函数 E.g.:
  *
  *   ```ts
@@ -35,8 +35,8 @@ export function wrapFunction<ThisType, ReturnType extends void | Promise<void>>(
 /**
  * 锁定某个函数使其无法被再次执行直到函数自己解锁
  *
- * @param fn 需要锁定的函数, 形式为 `(release: () => void, ...args: A) => R`
- * @param ctx 可选的上下文环境
+ * @param fn - 需要锁定的函数, 形式为 `(release: () => void, ...args: A) => R`
+ * @param ctx - 可选的上下文环境
  * @returns 封装函数，形式为 `(...args: A) => R`
  *
  *   ```ts
@@ -87,8 +87,8 @@ export const lock = <ThisType, Args extends unknown[], ReturnType>(
 /**
  * 包装函数保证其之被调用一次
  *
- * @param func 调用的函数
- * @param ctx 可选的上下文环境
+ * @param func - 调用的函数
+ * @param ctx - 可选的上下文环境
  * @returns 包装过的函数 E.g.:
  *
  *   ```ts
@@ -178,9 +178,9 @@ export class Queue {
   /**
    * 添加函数
    *
-   * @param func 函数
-   * @param ctx 函数运行上下文
-   * @param args 函数参数
+   * @param func - 函数
+   * @param ctx - 函数运行上下文
+   * @param args - 函数参数
    */
   // oxlint-disable-next-line typescript/no-explicit-any
   add<Args extends any[], T>(
@@ -209,8 +209,8 @@ export class Queue {
  * 在调用函数的时候启用队列，在上一个函数执行完毕后执行 `next()` 才会开始执行下一个函数。
  *
  * @async
- * @param fn 处理的函数
- * @param capacity 允许同时并行的任务数
+ * @param fn - 处理的函数
+ * @param capacity - 允许同时并行的任务数
  * @returns 包装过的函数
  */
 export const funcQueue = <Args extends unknown[], T = unknown>(
@@ -243,8 +243,8 @@ export interface PromiseQueue<StopMessage = void> {
 /**
  * 一个队列，支持可控并发和中断
  *
- * @param actionList 任务列表，形式为 `(() => Promise<void>)[]`
- * @param capacity 允许同时并行的任务数
+ * @param actionList - 任务列表，形式为 `(() => Promise<void>)[]`
+ * @param capacity - 允许同时并行的任务数
  * @returns 拥有 `run` 和 `stop` 方法的对象
  */
 export const createQueue = <StopMessage>(

@@ -9,6 +9,7 @@ describe("strict-mode early errors", () => {
     // simple parameter lists may duplicate in sloppy mode only
     // 简单参数列表仅在 sloppy 模式允许重复
     runBoth("(function (a, a) { return a; })(1, 2)");
+
     expect(() => publicRun("(function (a, a) {})", { strict: true })).toThrow(ParseError);
     // non-simple lists always reject duplicates
     // 非简单参数列表始终拒绝重复

@@ -273,8 +273,8 @@ export class URLSearchParams {
    * //   c d true
    * ```
    *
-   * @param callbackfn Invoked for each name-value pair in the query
-   * @param thisArg To be used as `this` value for when `fn` is called
+   * @param callbackfn - Invoked for each name-value pair in the query
+   * @param thisArg - To be used as `this` value for when `fn` is called
    */
   forEach(
     callbackfn: (value: string, key: string, iterable: URLSearchParams) => void,

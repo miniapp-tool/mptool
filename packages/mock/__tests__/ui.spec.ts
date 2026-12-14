@@ -180,10 +180,12 @@ describe("ui mock", () => {
 
     wx.onThemeChange(listener);
     emitEvent("themeChange", { theme: "dark" });
+
     expect(listener).toHaveBeenCalledWith({ theme: "dark" });
 
     wx.offThemeChange(listener);
     emitEvent("themeChange", { theme: "light" });
+
     expect(listener).toHaveBeenCalledTimes(1);
   });
 
@@ -193,6 +195,7 @@ describe("ui mock", () => {
     wx.onThemeChange(listener);
     wx.offThemeChange();
     emitEvent("themeChange", { theme: "dark" });
+
     expect(listener).not.toHaveBeenCalled();
   });
 
@@ -201,10 +204,12 @@ describe("ui mock", () => {
 
     wx.onAppShow(listener);
     emitEvent("appShow", { path: "pages/index/index" });
+
     expect(listener).toHaveBeenCalledWith({ path: "pages/index/index" });
 
     wx.offAppShow(listener);
     emitEvent("appShow", { path: "pages/index/index" });
+
     expect(listener).toHaveBeenCalledTimes(1);
   });
 
@@ -213,6 +218,7 @@ describe("ui mock", () => {
 
     wx.onAppHide(listener);
     emitEvent("appHide");
+
     expect(listener).toHaveBeenCalledTimes(1);
   });
 
@@ -223,10 +229,12 @@ describe("ui mock", () => {
 
     wx.onWindowResize(listener);
     emitEvent("windowResize", result);
+
     expect(listener).toHaveBeenCalledWith(result);
 
     wx.offWindowResize(listener);
     emitEvent("windowResize", result);
+
     expect(listener).toHaveBeenCalledTimes(1);
   });
 
@@ -236,6 +244,7 @@ describe("ui mock", () => {
         title: "hi",
         success: (res: { errMsg: string }): void => {
           expect(res.errMsg).toBe("showToast:ok");
+
           resolve();
         },
       });
@@ -364,10 +373,12 @@ describe("ui mock", () => {
 
     wx.onUserCaptureScreen(listener);
     emitEvent("userCaptureScreen");
+
     expect(listener).toHaveBeenCalledTimes(1);
 
     wx.offUserCaptureScreen(listener);
     emitEvent("userCaptureScreen");
+
     expect(listener).toHaveBeenCalledTimes(1);
   });
 
@@ -406,10 +417,12 @@ describe("ui mock", () => {
 
     wx.onKeyboardHeightChange(listener);
     emitEvent("keyboardHeightChange", { height: 300 });
+
     expect(listener).toHaveBeenCalledWith({ height: 300 });
 
     wx.offKeyboardHeightChange(listener);
     emitEvent("keyboardHeightChange", { height: 0 });
+
     expect(listener).toHaveBeenCalledTimes(1);
   });
 
@@ -418,10 +431,12 @@ describe("ui mock", () => {
 
     wx.onCopyUrl(listener);
     emitEvent("copyUrl", { query: "a=1" });
+
     expect(listener).toHaveBeenCalledWith({ query: "a=1" });
 
     wx.offCopyUrl(listener);
     emitEvent("copyUrl", { query: "a=2" });
+
     expect(listener).toHaveBeenCalledTimes(1);
   });
 
@@ -429,6 +444,7 @@ describe("ui mock", () => {
     const callback = vi.fn<() => void>();
 
     wx.nextTick(callback);
+
     expect(callback).not.toHaveBeenCalled();
 
     await new Promise((resolve) => {
@@ -459,6 +475,7 @@ describe("ui mock", () => {
       needAuthorization: true,
       privacyContractName: "协议",
     });
+
     expect(listener).toHaveBeenCalledWith({
       needAuthorization: true,
       privacyContractName: "协议",

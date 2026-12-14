@@ -141,6 +141,7 @@ describe("error paths", () => {
     runBoth("delete undeclaredNameXYZ");
     runBoth("delete 5");
     runBoth("const o = {a: {b: 1}}; delete o?.a.b; o.a.b === undefined");
+
     // strict-mode delete of an unqualified identifier throws on both sides
     // 严格模式删除未限定标识符：两侧都抛错
     expect(() => {
@@ -328,6 +329,7 @@ describe("runtime public methods", () => {
     const ctorMeta = getInterpreterMeta(Ctor);
 
     expect(ctorMeta).not.toBeNull();
+
     // class instances are ordinary objects: their prototype chain reaches `Object.prototype`
     // class 实例是普通对象：原型链能到达 `Object.prototype`
     const instance = runtime.constructFunction(ctorMeta as never, [42]) as { x: unknown } | null;

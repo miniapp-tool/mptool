@@ -24,6 +24,7 @@ describe("named evaluation", () => {
   it("should infer names for destructuring defaults", () => {
     runBoth("let { f = function() {} } = {}; f.name");
     runBoth("let [g = () => {}] = []; g.name");
+
     expect(run("let { f = function() {} } = {}; f.name")).toBe("f");
     expect(run("let [g = () => {}] = []; g.name")).toBe("g");
   });
@@ -31,6 +32,7 @@ describe("named evaluation", () => {
   it("should infer names for simple assignments but not sequence assignments", () => {
     runBoth("(function () { let x; x = function () {}; return x.name; })()");
     runBoth("(function () { const o = {}; o.foo = function () {}; return o.foo.name; })()");
+
     expect(
       run("(function () { const o = {}; o.bar = (0, function () {}); return o.bar.name; })()"),
     ).toBe("");

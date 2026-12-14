@@ -73,6 +73,7 @@ describe(createSandbox, () => {
     const sandbox = createSandbox();
 
     sandbox.setGlobal("answer", 42);
+
     expect(sandbox.getGlobal("answer")).toBe(42);
     expect(sandbox.run("answer * 2")).toBe(84);
   });

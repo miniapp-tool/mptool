@@ -218,6 +218,7 @@ describe("device mock", () => {
 
     wx.onAccelerometerChange(listener);
     emitEvent("accelerometerChange", { x: 0, y: 0, z: 1 });
+
     expect(listener).toHaveBeenCalledWith({ x: 0, y: 0, z: 1 });
   });
 
@@ -231,6 +232,7 @@ describe("device mock", () => {
 
     wx.onCompassChange(listener);
     emitEvent("compassChange", { direction: 90 });
+
     expect(listener).toHaveBeenCalledWith({ direction: 90 });
   });
 
@@ -248,6 +250,7 @@ describe("device mock", () => {
 
     wx.onDeviceMotionChange(listener);
     emitEvent("deviceMotionChange", { alpha: 0, beta: 0, gamma: 0 });
+
     expect(listener).toHaveBeenCalledWith({ alpha: 0, beta: 0, gamma: 0 });
   });
 
@@ -256,6 +259,7 @@ describe("device mock", () => {
 
     wx.onNetworkStatusChange(listener);
     emitEvent("networkStatusChange", { isConnected: true, networkType: "wifi" });
+
     expect(listener).toHaveBeenCalledWith({ isConnected: true, networkType: "wifi" });
   });
 

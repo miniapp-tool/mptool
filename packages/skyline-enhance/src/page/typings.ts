@@ -29,7 +29,7 @@ export interface ExtendedPageLifeCycles {
   /**
    * 小程序在切入后台后被唤醒
    *
-   * @param time 休眠时间 (单位 ms)
+   * @param time - 休眠时间 (单位 ms)
    */
   onAwake: (time: number) => void | Promise<void>;
 }
@@ -74,7 +74,7 @@ export interface ExtendedPageMethods<
   /**
    * 获得页面路径
    *
-   * @param name 页面简称
+   * @param name - 页面简称
    */
   $getPath: (name: string) => string;
 }

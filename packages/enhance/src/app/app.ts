@@ -67,7 +67,7 @@ const invokeAsyncAwake = async (
 /**
  * Application wrapper
  *
- * @param appOptions App Option
+ * @param appOptions - App Option
  */
 export const $App: AppConstructor = <Custom extends WechatMiniprogram.IAnyObject>(
   appOptions: AppOptions<Custom>,

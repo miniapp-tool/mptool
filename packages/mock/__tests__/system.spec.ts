@@ -53,6 +53,7 @@ describe("system info / network / env", () => {
       const info = wx.getSystemInfoSync();
 
       for (const field of SYSTEM_INFO_FIELDS) expect(info).toHaveProperty(field);
+
       expect(info.platform).toBe("devtools");
       expect(info.brand).toBe("devtools");
       expect(info.model).toBe("test");
@@ -190,6 +191,7 @@ describe("system info / network / env", () => {
       const fs = wx.getFileSystemManager();
 
       fs.writeFileSync(`${wx.env.USER_DATA_PATH}/a.txt`, "a");
+
       expect(fs.readFileSync(`${wx.env.USER_DATA_PATH}/a.txt`, "utf-8")).toBe("a");
     });
 
@@ -227,9 +229,11 @@ describe("system info / network / env", () => {
 
     it("should use the platform-dependent default signal strength", async () => {
       mockWx.system({ platform: "ios" });
+
       await expect(wx.getNetworkType({})).resolves.toMatchObject({ signalStrength: 1 });
 
       mockWx.system({ platform: "android" });
+
       await expect(wx.getNetworkType({})).resolves.toMatchObject({ signalStrength: 100 });
     });
 
@@ -242,10 +246,12 @@ describe("system info / network / env", () => {
       expect(listener).toHaveBeenCalledWith({ isConnected: true, networkType: "5g" });
 
       mockWx.network({ networkType: "5g" });
+
       expect(listener).toHaveBeenCalledTimes(1);
 
       wx.offNetworkStatusChange(listener);
       mockWx.network({ networkType: "none" });
+
       expect(listener).toHaveBeenCalledTimes(1);
     });
 

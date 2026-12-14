@@ -35,7 +35,7 @@ export interface AppConfigCommonOptions {
    *
    * 时机在框架执行扩展之前，可为每个组件挂载实例方法
    *
-   * @param options 组件选项
+   * @param options - 组件选项
    */
   extendComponent?: (options: TrivialComponentOptions) => void;
 
@@ -44,15 +44,15 @@ export interface AppConfigCommonOptions {
    *
    * 时机在框架执行扩展之后、组件注册之前，仅执行一次，这意味着你可以覆盖框架的方法
    *
-   * @param options 组件选项
+   * @param options - 组件选项
    */
   injectComponent?: (options: TrivialComponentOptions) => void;
 
   /**
    * 自定义扩展页面，在框架执行扩展之前
    *
-   * @param name 页面名称
-   * @param options 页面选项
+   * @param name - 页面名称
+   * @param options - 页面选项
    */
   extendPage?: (name: string, options: TrivialPageOptions) => void;
 
@@ -61,8 +61,8 @@ export interface AppConfigCommonOptions {
    *
    * 在框架执行扩展之后，这意味着你可以覆盖框架的方法
    *
-   * @param name 页面名称
-   * @param options 页面选项
+   * @param name - 页面名称
+   * @param options - 页面选项
    */
   injectPage?: (name: string, options: TrivialPageOptions) => void;
 
@@ -152,7 +152,7 @@ export interface RouteCustomConfig {
   /**
    * 获得页面路径
    *
-   * @param pageName 页面简称
+   * @param pageName - 页面简称
    * @returns 页面路径
    */
   getPath: (pageName: string) => string;

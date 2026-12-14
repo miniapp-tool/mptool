@@ -6,8 +6,8 @@ import { stringToCodePoints } from "./utils.js";
 
 export interface Encoder {
   /**
-   * @param stream The stream of code points being encoded.
-   * @param codePoint Next code point read from the stream.
+   * @param stream - The stream of code points being encoded.
+   * @param codePoint - Next code point read from the stream.
    * @returns Byte(s) to emit, or |finished|.
    */
   handler: (stream: Stream, codePoint: number) => number | number[];
@@ -23,8 +23,8 @@ export const encoders: Record<string, (options: { fatal: boolean }) => Encoder> 
  * non-standard encoding label so callers can encode legacy encodings, e.g. `new
  * TextEncoder("gbk").encode("中文")`.
  *
- * @param label The label of the encoding. NONSTANDARD.
- * @param options NONSTANDARD.
+ * @param label - The label of the encoding. NONSTANDARD.
+ * @param options - NONSTANDARD.
  */
 export class TextEncoder {
   readonly #encoding: Encoding;
@@ -59,8 +59,8 @@ export class TextEncoder {
   }
 
   /**
-   * @param content The string to encode.
-   * @param options Encoding options
+   * @param content - The string to encode.
+   * @param options - Encoding options
    * @returns Encoded bytes, as a Uint8Array.
    */
   encode(content = "", options: { stream?: boolean } = {}): Uint8Array {

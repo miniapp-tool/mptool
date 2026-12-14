@@ -173,15 +173,15 @@ export interface ExtendedComponentMethods extends InstanceEmitterMethods {
   /**
    * 通过消息的方式调用父组件方法，方法不存在也不会报错
    *
-   * @param method 方法名称
-   * @param args 传递的参数
+   * @param method - 方法名称
+   * @param args - 传递的参数
    */
   $call: (method: string, ...args: unknown[]) => void;
 
   /**
    * 通过组件 ID 获取组件实例引用
    *
-   * @param id 组件实例 ID（即 `$id`）
+   * @param id - 组件实例 ID（即 `$id`）
    * @returns 组件实例，未找到时返回 `undefined`
    */
   $getRef: (id: number) => TrivialComponentInstance | undefined;

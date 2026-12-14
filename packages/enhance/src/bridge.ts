@@ -162,7 +162,7 @@ const getPage = <
 /**
  * 预加载
  *
- * @param pageNameWithArg 需要预加载的地址
+ * @param pageNameWithArg - 需要预加载的地址
  */
 const preload = (pageNameWithArg: string): void => {
   /** 页面名称 */
@@ -214,7 +214,7 @@ export const bind = function (
 /**
  * 挂载页面方法
  *
- * @param ctx 需要挂载页面的指针
+ * @param ctx - 需要挂载页面的指针
  */
 export function mount<
   Data extends WechatMiniprogram.IAnyObject,
@@ -233,7 +233,7 @@ export function mount<
 /**
  * 挂载组件方法
  *
- * @param ctx 需要挂载组件的指针
+ * @param ctx - 需要挂载组件的指针
  */
 export function mount<
   Data extends WechatMiniprogram.Component.DataOption,

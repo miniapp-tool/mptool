@@ -45,7 +45,7 @@
   "dependencies": {},
   "devDependencies": {
     "@mptool/mock": "workspace:*",
-    "miniprogram-api-typings": "5.3.1"
+    "miniprogram-api-typings": "5.3.2"
   },
   "peerDependencies": {
     "miniprogram-api-typings": "^5.0.0"

@@ -33,6 +33,7 @@ describe("logger with log manager", () => {
 
     try {
       mod.debug("shown");
+
       expect(calls).toStrictEqual(["debug:shown"]);
       expect(debugSpy).toHaveBeenCalledWith("shown");
 
@@ -40,6 +41,7 @@ describe("logger with log manager", () => {
       calls.length = 0;
       wxAny.env.DEBUG = false;
       mod.debug("hidden");
+
       expect(calls).toStrictEqual([]);
 
       mod.info("info");
@@ -55,6 +57,7 @@ describe("logger with log manager", () => {
       // 非实时日志不支持过滤信息
       calls.length = 0;
       mod.filter("ignored");
+
       expect(calls).toStrictEqual([]);
     } finally {
       debugSpy.mockRestore();

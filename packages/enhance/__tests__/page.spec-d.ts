@@ -79,6 +79,7 @@ describe($Page, () => {
       onLoad(options) {
         expectTypeOf(options).toEqualTypeOf<Record<string, string | undefined>>();
         expectTypeOf(options.from).toEqualTypeOf<string | undefined>();
+
         const appInstance = getApp<{
           globalData: { userInfo: WechatMiniprogram.UserInfo };
         }>();
@@ -126,8 +127,10 @@ describe($Page, () => {
           },
           () => {},
         );
+
         expectTypeOf(this.data.text).toEqualTypeOf<string>();
         expectTypeOf(this.route).toEqualTypeOf<string>();
+
         this.viewTap();
 
         const p = getCurrentPages()[1] as WechatMiniprogram.Page.Instance<
@@ -183,13 +186,15 @@ describe($Page, () => {
       f() {
         // oxlint-disable-next-line typescript/no-generated-empty-object-type -- deliberate empty-object type
         expectTypeOf(this.data).toEqualTypeOf<Record<never, never>>();
+
         this.setData({ a: 1 });
       },
     });
 
     $Page("example", {
       onLoad(q) {
-        void q;
+        // oxlint-disable-next-line no-unused-expressions -- 刻意访问以验证类型
+        q;
       },
       f() {
         void this.onLoad();
@@ -216,6 +221,7 @@ describe($Page, () => {
         const logs = this.getLogs();
 
         expectTypeOf(logs).toEqualTypeOf<string[]>();
+
         this.setData({ logs });
 
         // @ts-expect-error: log doesn't exist
@@ -231,6 +237,7 @@ describe($Page, () => {
         expectTypeOf(channel).toEqualTypeOf<
           WechatMiniprogram.EventChannel | WechatMiniprogram.EmptyEventChannel
         >();
+
         channel.emit?.("test", {});
         channel.on?.("xxx", () => {});
 
@@ -281,7 +288,9 @@ describe($Page, () => {
       f() {
         // `$state` is a framework managed object that also accepts custom data
         expectTypeOf(this.$state.firstOpen).toEqualTypeOf<boolean>();
+
         this.$state.custom = { id: "1" };
+
         expectTypeOf(this.$state.custom).toEqualTypeOf<unknown>();
         expectTypeOf(this.$state.id).toEqualTypeOf<unknown>();
       },

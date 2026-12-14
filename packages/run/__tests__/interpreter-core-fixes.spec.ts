@@ -224,6 +224,7 @@ describe("global object mirroring", () => {
     const runtime = new Runtime();
 
     runtime.run(parse("class Array {} Array = 5;"));
+
     expect(runtime.globalObject.Array).toBe(Array);
   });
 
@@ -244,16 +245,19 @@ describe("global object mirroring", () => {
 
     global.declareLet("lexical");
     global.initialize("lexical", 1);
+
     expect(global.set("lexical", 2)).toBe(true);
     expect(globalObject.lexical).toBeUndefined();
 
     global.declareVar("hoisted");
+
     expect(globalObject.hoisted).toBeUndefined();
     expect(global.set("hoisted", 3)).toBe(true);
     expect(globalObject.hoisted).toBe(3);
 
     global.declareConst("constant");
     global.initialize("constant", 1);
+
     expect(() => global.set("constant", 2)).toThrow(TypeError);
     expect(globalObject.constant).toBeUndefined();
   });

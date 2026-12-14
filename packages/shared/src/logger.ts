@@ -20,6 +20,8 @@ const canFilter =
  *
  * Only emitted when `wx.env.DEBUG` is set, so production builds stay quiet; use `info` / `warn` /
  * `error` for logs that must always be recorded.
+ *
+ * @param args - 日志内容
  */
 export const debug = (...args: any[]): void => {
   // js 环境直接输出到 console
@@ -45,6 +47,8 @@ export const debug = (...args: any[]): void => {
  * In non-js environments `info` / `warn` are intentionally written to both the wx log manager and
  * the console, and are **not** gated by `wx.env.DEBUG` (unlike `debug`), matching `error`. This is
  * the documented logging policy, not an oversight.
+ *
+ * @param args - 日志内容
  */
 export const info = (...args: any[]): void => {
   log.info(...args);
@@ -58,13 +62,19 @@ export const info = (...args: any[]): void => {
  *
  * In non-js environments `warn` is intentionally written to both the wx log manager and the
  * console, and is **not** gated by `wx.env.DEBUG` (unlike `debug`).
+ *
+ * @param args - 日志内容
  */
 export const warn = (...args: any[]): void => {
   log.warn(...args);
   if (log !== console) console.warn(...args);
 };
 
-/** 写入错误日志 */
+/**
+ * 写入错误日志
+ *
+ * @param args - 日志内容
+ */
 export const error = (...args: any[]): void => {
   // js 环境直接输出到 console
   if (env === "js") {
@@ -83,7 +93,7 @@ export const error = (...args: any[]): void => {
 /**
  * 写入过滤信息
  *
- * @param filterMsg 过滤信息
+ * @param filterMsg - 过滤信息
  */
 export const filter = (filterMsg: string): void => {
   if (canFilter) (log as WechatMiniprogram.RealtimeLogManager).setFilterMsg(filterMsg);

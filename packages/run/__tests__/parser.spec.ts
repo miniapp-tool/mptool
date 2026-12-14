@@ -2055,6 +2055,7 @@ describe("error paths", () => {
     expectError("var");
     expectError("a +");
     expectError("f(");
+
     expect(() => parse("`abc")).toThrow(LexerError);
   });
 

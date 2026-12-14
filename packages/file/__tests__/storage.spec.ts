@@ -20,11 +20,13 @@ import {
 describe(set, () => {
   it("set sync simple", () => {
     set("simple-sync", "mister-hope");
+
     expect(get("simple-sync")).toBe("mister-hope");
   });
 
   it("set sync", () => {
     set("data-sync", { title: 123 });
+
     expect(get("data-sync")).toStrictEqual({ title: 123 });
   });
 
@@ -32,6 +34,7 @@ describe(set, () => {
     new Promise<void>((resolve) => {
       void setAsync("data-async", { title: 123 }).then(() => {
         expect(get("data-async")).toStrictEqual({ title: 123 });
+
         resolve();
       });
     }));
@@ -58,6 +61,7 @@ describe(set, () => {
         set("data-expire-x2", { title: 456 }, 1000);
         setTimeout(() => {
           expect(get("data-expire-x2")).toStrictEqual({ title: 456 });
+
           resolve();
         }, 150);
       });
@@ -69,6 +73,7 @@ describe(set, () => {
         set("data-expire-update", { title: 456 }, "keep");
         setTimeout(() => {
           expect(get("data-expire-update")).toBeUndefined();
+
           resolve();
         }, 200);
       });
@@ -92,6 +97,7 @@ describe(check, () => {
         check();
 
         expect(get("check-expired")).toBeUndefined();
+
         resolve();
       }, 100);
     }));
@@ -216,6 +222,7 @@ describe(set, () => {
     const raw = wx.getStorageSync<{ expired: number; once?: boolean }>("_cache_once-session-key");
 
     expect(raw.once).toBe(true);
+
     // A payload written by a previous session (with a rolled back clock) must not be revived
     wx.setStorageSync("_cache_once-session-key", {
       data: "stale",
@@ -525,6 +532,7 @@ describe("memory storage cleanup", () => {
 
         expect(get("memory-check-key")).toBeUndefined();
         expect(storage.has("memory-check-key")).toBe(false);
+
         resolve();
       }, 60);
     }));

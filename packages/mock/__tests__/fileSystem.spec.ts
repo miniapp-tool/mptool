@@ -97,6 +97,7 @@ describe("file system manager", () => {
     ] as const;
 
     for (const method of methods) expect(fs[method]).toBeTypeOf("function");
+
     expect(methods).toHaveLength(45);
   });
 
@@ -122,19 +123,27 @@ describe("file system manager", () => {
       fs.mkdirSync(`${USER_ROOT}/enc`, true);
 
       fs.writeFileSync(`${USER_ROOT}/enc/base64.txt`, "hello");
+
       expect(fs.readFileSync(`${USER_ROOT}/enc/base64.txt`, "base64")).toBe("aGVsbG8=");
+
       fs.writeFileSync(`${USER_ROOT}/enc/base64.bin`, "aGVsbG8=", "base64");
+
       expect(fs.readFileSync(`${USER_ROOT}/enc/base64.bin`, "utf-8")).toBe("hello");
 
       fs.writeFileSync(`${USER_ROOT}/enc/hex.txt`, "hello");
+
       expect(fs.readFileSync(`${USER_ROOT}/enc/hex.txt`, "hex")).toBe("68656c6c6f");
+
       fs.writeFileSync(`${USER_ROOT}/enc/hex.bin`, "68656c6c6f", "hex");
+
       expect(fs.readFileSync(`${USER_ROOT}/enc/hex.bin`, "utf-8")).toBe("hello");
 
       fs.writeFileSync(`${USER_ROOT}/enc/latin1.txt`, "\u00E9", "latin1");
+
       expect(fs.readFileSync(`${USER_ROOT}/enc/latin1.txt`, "latin1")).toBe("\u00E9");
 
       fs.writeFileSync(`${USER_ROOT}/enc/utf16.txt`, "\u4F60\u597D", "utf16le");
+
       expect(fs.readFileSync(`${USER_ROOT}/enc/utf16.txt`, "utf16le")).toBe("\u4F60\u597D");
     });
 
@@ -284,15 +293,19 @@ describe("file system manager", () => {
       fs.writeFileSync(`${USER_ROOT}/mutate/a.txt`, "hello");
 
       fs.copyFileSync(`${USER_ROOT}/mutate/a.txt`, `${USER_ROOT}/mutate/copy.txt`);
+
       expect(fs.readFileSync(`${USER_ROOT}/mutate/copy.txt`, "utf-8")).toBe("hello");
 
       fs.renameSync(`${USER_ROOT}/mutate/copy.txt`, `${USER_ROOT}/mutate/renamed.txt`);
+
       expect(fs.readFileSync(`${USER_ROOT}/mutate/renamed.txt`, "utf-8")).toBe("hello");
 
       fs.appendFileSync(`${USER_ROOT}/mutate/a.txt`, "!");
+
       expect(fs.readFileSync(`${USER_ROOT}/mutate/a.txt`, "utf-8")).toBe("hello!");
 
       fs.truncateSync({ filePath: `${USER_ROOT}/mutate/a.txt`, length: 2 });
+
       expect(fs.readFileSync(`${USER_ROOT}/mutate/a.txt`, "utf-8")).toBe("he");
     });
 
@@ -324,6 +337,7 @@ describe("file system manager", () => {
       expect(new TextDecoder().decode(buffer)).toBe("abc");
 
       fs.writeSync({ data: "Z", fd, position: 1 });
+
       expect(fs.readFileSync(`${USER_ROOT}/fd/a.txt`, "utf-8")).toBe("aZc");
 
       const stats = fs.fstatSync({ fd });
@@ -331,8 +345,11 @@ describe("file system manager", () => {
       expect(stats.size).toBe(3);
 
       fs.ftruncateSync({ fd, length: 2 });
+
       expect(fs.readFileSync(`${USER_ROOT}/fd/a.txt`, "utf-8")).toBe("aZ");
+
       fs.closeSync({ fd });
+
       expect(() => fs.fstatSync({ fd })).toThrow(/bad file descriptor/u);
     });
   });

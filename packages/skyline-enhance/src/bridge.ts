@@ -191,7 +191,7 @@ export const bind = function (
 /**
  * 挂载页面方法
  *
- * @param ctx 需要挂载页面的指针
+ * @param ctx - 需要挂载页面的指针
  */
 export function mount<
   Data extends WechatMiniprogram.IAnyObject,
@@ -210,7 +210,7 @@ export function mount<
 /**
  * 挂载组件方法
  *
- * @param ctx 需要挂载组件的指针
+ * @param ctx - 需要挂载组件的指针
  */
 export function mount<
   Data extends WechatMiniprogram.Component.DataOption,

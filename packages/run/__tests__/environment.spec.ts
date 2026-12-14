@@ -9,6 +9,7 @@ describe(Environment, () => {
     const block = new Environment(fn, false);
 
     global.define("a", 1);
+
     expect(block.get("a")).toBe(1);
     expect(block.has("a")).toBe(true);
     expect(block.has("missing")).toBe(false);
@@ -29,16 +30,19 @@ describe(Environment, () => {
 
     // define mirrors onto the object
     global.define("d", 1);
+
     expect(go.d).toBe(1);
 
     // var hoisting from a child mirrors onto the global object
     const fn = new Environment(global, true);
 
     fn.declareVar("v");
+
     expect(go.v).toBeUndefined();
 
     // setOwn on the global environment mirrors onto the object
     global.setOwn("w", 5);
+
     expect(go.w).toBe(5);
   });
 
@@ -46,10 +50,12 @@ describe(Environment, () => {
     const global = new Environment(null, true, {});
 
     global.declareLet("x");
+
     expect(() => global.get("x")).toThrow(ReferenceError);
     expect(() => global.set("x", 1)).toThrow(ReferenceError);
 
     global.initialize("x", 1);
+
     expect(global.get("x")).toBe(1);
   });
 
@@ -58,6 +64,7 @@ describe(Environment, () => {
 
     global.declareConst("c");
     global.initialize("c", 1);
+
     expect(() => global.set("c", 2)).toThrow(TypeError);
     expect(global.get("c")).toBe(1);
   });
@@ -74,6 +81,7 @@ describe(Environment, () => {
     const block = new Environment(fn, false);
 
     fn.define("a", 1);
+
     expect(block.set("a", 2)).toBe(true);
     expect(fn.get("a")).toBe(2);
   });
@@ -84,12 +92,14 @@ describe(Environment, () => {
     const block = new Environment(fn, false);
 
     block.declareVar("v");
+
     expect(fn.hasOwn("v")).toBe(true);
     expect(block.hasOwn("v")).toBe(false);
     expect(block.get("v")).toBeUndefined();
 
     // re-declaring is a no-op
     block.declareVar("v");
+
     expect(fn.hasOwn("v")).toBe(true);
   });
 
@@ -110,11 +120,13 @@ describe(Environment, () => {
     const block = new Environment(fn, false);
 
     fn.define("a", 1);
+
     expect(block.delete("a")).toBe(true);
     expect(fn.has("a")).toBe(false);
 
     // a binding defined on the global env lives in its records AND mirrors onto the object
     global.define("d", 2);
+
     expect(go.d).toBe(2);
     expect(global.delete("d")).toBe(true);
     expect(go.d).toBeUndefined();
@@ -122,6 +134,7 @@ describe(Environment, () => {
     expect(global.delete("g")).toBe(true);
 
     fn.define("b", 2);
+
     expect(fn.delete("b")).toBe(true);
 
     expect(fn.delete("missing")).toBe(false);
@@ -156,6 +169,7 @@ describe(Environment, () => {
     expect(root.hasOwn("missing")).toBe(false);
 
     root.setOwn("x", 1);
+
     expect(root.get("x")).toBe(1);
   });
 
@@ -179,6 +193,7 @@ describe(Environment, () => {
     a.declareConst("c");
     a.initialize("c", 1);
     a.define("c", 2);
+
     expect(() => a.set("c", 3)).toThrow(TypeError);
     expect(a.get("c")).toBe(2);
   });
