@@ -45,7 +45,7 @@
     "@mptool/mock": "workspace:*",
     "@mptool/shared": "workspace:*",
     "miniprogram-api-typings": "5.3.2",
-    "set-cookie-parser": "4.1.0"
+    "set-cookie-parser": "4.1.1"
   },
   "peerDependencies": {
     "miniprogram-api-typings": "^5.0.0"
