@@ -29,14 +29,15 @@ export const callCallback = (
 ): void | Promise<unknown> => {
   const realOption = option as CallbackOption | undefined;
 
-  if (!realOption) return Promise.resolve(result);
+  if (realOption?.success || realOption?.complete) {
+    setTimeout(() => {
+      if (realOption.success) realOption.success(result);
+      if (realOption.complete) realOption.complete({ errMsg });
+    }, 0);
+    return;
+  }
 
-  if (!realOption.success && !realOption.complete) return Promise.resolve(result);
-
-  setTimeout(() => {
-    if (realOption.success) realOption.success(result);
-    if (realOption.complete) realOption.complete({ errMsg });
-  }, 0);
+  return Promise.resolve(result);
 };
 
 const createCallbackError = (errMsg: string): Error & { errMsg: string } =>
@@ -52,14 +53,15 @@ export const callFail = (option: any, errMsg: string): void | Promise<unknown> =
       }
     | undefined;
 
-  if (!realOption) return Promise.reject(createCallbackError(errMsg));
+  if (realOption?.fail || realOption?.complete) {
+    setTimeout(() => {
+      realOption.fail?.({ errMsg });
+      realOption.complete?.({ errMsg });
+    }, 0);
+    return;
+  }
 
-  if (!realOption.fail && !realOption.complete) return Promise.reject(createCallbackError(errMsg));
-
-  setTimeout(() => {
-    realOption.fail?.({ errMsg });
-    realOption.complete?.({ errMsg });
-  }, 0);
+  return Promise.reject(createCallbackError(errMsg));
 };
 
 export type MockEventListener = (...args: any[]) => void;
