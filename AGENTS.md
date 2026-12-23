@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Guidance for AI coding agents working in this repository. `CLAUDE.md` only imports this file, so keep this file as the single source of truth.
+Guidance for AI coding agents working in this repository. Keep this file as the single source of truth for repository guidance.
 
 ## Project Overview
 
