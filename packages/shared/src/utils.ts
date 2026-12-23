@@ -28,7 +28,7 @@ export function wrapFunction<ThisType, ReturnType extends void | Promise<void>>(
   return function wrapper(this: ThisType, ...args: any[]): Promise<void> | void {
     pre.apply(this, args);
 
-    if (original) return original.apply(this, args);
+    return original?.apply(this, args);
   };
 }
 

@@ -149,7 +149,7 @@ export const $Page: PageConstructor = <
 
     const activeOnLoad = getHotOnLoad(this) ?? userOnLoad;
 
-    if (activeOnLoad) return activeOnLoad.call(this, query);
+    return activeOnLoad?.call(this, query);
   };
 
   const handleOnReady = function handleOnReady(this: PageInstance<Data, Custom>): void {
@@ -158,10 +158,8 @@ export const $Page: PageConstructor = <
     if (hotReloadPattern) markHotReloadReady(this);
   };
 
-  /* oxlint-disable typescript/no-misused-promises */
   options.onReady = wrapFunction(options.onReady, handleOnReady);
   options.onUnload = wrapFunction(options.onUnload, handleOnUnload);
-  /* oxlint-enable typescript/no-misused-promises */
 
   setFrameworkLifecycles(options, {
     onLoad: handleOnLoad as (this: object, ...args: unknown[]) => void,
